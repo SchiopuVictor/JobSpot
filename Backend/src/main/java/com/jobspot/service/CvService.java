@@ -54,7 +54,8 @@ public class CvService
                 .getAuthentication()
                 .getPrincipal();
 
-        Long student_Id = Long.valueOf(Objects.requireNonNull(principal).toString());
+        assert principal!=null;
+        Long student_Id = Long.valueOf((principal).toString());
 
         Student student = studentRepository
                 .findById(student_Id).orElseThrow(StudentNotFoundException::new);

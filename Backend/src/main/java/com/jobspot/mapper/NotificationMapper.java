@@ -8,6 +8,8 @@ public class NotificationMapper {
 
     public static NotificationResponseDto toDto (Notification notification){
         return NotificationResponseDto.builder()
+                .status(notification.status)
+                .userId(notification.getUser().getId())
                 .createdAt(notification.getCreatedAt())
                 .title(notification.getTitle())
                 .message(notification.getMessage())
@@ -16,6 +18,7 @@ public class NotificationMapper {
 
     public static Notification toEntity(NotificationRequestDto request){
         return Notification.builder()
+                .status(request.getStatus())
                 .title(request.getTitle())
                 .message(request.getMessage())
 

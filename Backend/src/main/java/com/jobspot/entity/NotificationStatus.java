@@ -1,6 +1,6 @@
 package com.jobspot.entity;
 
-public enum ApplicationStatus {
+public enum NotificationStatus {
     Applied,
     Interview,
     Accepted,

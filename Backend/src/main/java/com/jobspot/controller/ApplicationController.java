@@ -2,8 +2,6 @@ package com.jobspot.controller;
 
 import com.jobspot.dto.ApplicationRequestDto;
 import com.jobspot.dto.ApplicationResponseDto;
-import com.jobspot.entity.Application;
-import com.jobspot.entity.ApplicationStatus;
 import com.jobspot.mapper.ApplicationMapper;
 import com.jobspot.service.ApplicationService;
 import jakarta.validation.Valid;

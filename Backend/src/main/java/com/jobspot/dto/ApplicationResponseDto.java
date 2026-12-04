@@ -1,6 +1,5 @@
 package com.jobspot.dto;
 
-import com.jobspot.entity.ApplicationStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,7 +16,6 @@ public class ApplicationResponseDto {
     private String internshipTitle;
     private String coverLetter;
     private String cvName;
-    private ApplicationStatus status;
     private LocalDate appliedAt;
 
 }

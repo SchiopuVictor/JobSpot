@@ -17,14 +17,13 @@ function Cv() {
         fileName:""
     })
 
-    console.log(student_id);
     useEffect(()=>{
         
         if (!student_id) return;
 
         async function fetchCvInformation(){
             try{
-                const response = await getCvById(student_id);
+                const response = await getCvById(Number(student_id));
                 setCv(response.data);
             }catch(err){
                  if (err.response?.status !== 404) {

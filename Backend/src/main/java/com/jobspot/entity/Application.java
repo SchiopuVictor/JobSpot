@@ -38,9 +38,6 @@ public class Application {
     @JoinColumn(name = "cv_id")
     private Cv cv;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "status")
-    private ApplicationStatus status;
 
     @Column(name = "applied_at")
     private LocalDate appliedAt;

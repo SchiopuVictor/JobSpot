@@ -1,7 +1,6 @@
 package com.jobspot.dto;
 
 
-import com.jobspot.entity.ApplicationStatus;
 import lombok.Data;
 
 @Data

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
+import org.hibernate.validator.constraints.br.CPF;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -33,5 +34,9 @@ public class Notification {
 
     @Column(name = "created_at")
     private LocalDate createdAt;
+
+    @Enumerated(value = EnumType.STRING)
+    @Column(name = "status")
+    public NotificationStatus status;
 
 }

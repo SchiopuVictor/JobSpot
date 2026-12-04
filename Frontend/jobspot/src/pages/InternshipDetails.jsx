@@ -1,14 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
 import '../styles/InternshipDetails.css'
 import { useEffect, useState } from 'react';
-import {getIntershipById, postInternship} from '../config/internshipConfig.jsx';
+import {getIntershipById} from '../config/internshipConfig.jsx';
 import { getCompanyInformation, getStudentInfo,getUserInfoByStudent } from '../config/studentConfig.jsx';
 import { jwtDecode } from 'jwt-decode';
 import { useAuth } from "../context/AuthContext";
 import { postApplication } from '../config/applicatipnConfig.jsx';
 import { postCv } from '../config/cvConfig.jsx';
 import {getCvById} from "../config/cvConfig.jsx";
-import Cv from './Cv.jsx';
 
 function InternshipDetails(){
     const { accessToken } = useAuth();
@@ -37,12 +36,14 @@ function InternshipDetails(){
     useEffect(()=>{
         async function getInformation(){
             try{
-                const response = await getIntershipById(id);
+                const response = await getIntershipById(Number(id));
                 setInternships(response.data);
 
                 const studentResponse = await getStudentInfo(decodeToken?.sub);
                 const userResponse = await getUserInfoByStudent(decodeToken?.sub);
-                const cvResponse = await getCvById(studentResponse.data.id);
+
+
+                const cvResponse = await getCvById(Number(studentResponse.data.user_id));
                 setCv(cvResponse.data.length > 0 ? cvResponse.data[0] : null);
                 
                 setPersonalInfo({
@@ -51,7 +52,7 @@ function InternshipDetails(){
                     email: userResponse.data.email
                 });
                 
-                const companyResponse = await getCompanyInformation(response.data.company_id);
+                const companyResponse = await getCompanyInformation(Number(response.data.company_id));
                 setCopmany(companyResponse.data);
 
             }catch(err){
@@ -93,6 +94,8 @@ function InternshipDetails(){
                 internship_id: id,
                 coverLetter: application.coverLetter
             });
+
+            setShowModal(false);
         }catch(err){
             setError(
                 err.response?.data?.message ||
@@ -153,7 +156,7 @@ function InternshipDetails(){
                                         Completează datele de mai jos și trimite-ți aplicația.
                                     </p>
 
-                                    <form className="apply-form"
+                                    <form className="apply-form" 
                                         onSubmit={handleChange}
                                     >
                                         <div className="apply-field">

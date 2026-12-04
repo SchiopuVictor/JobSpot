@@ -11,6 +11,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/notification")
@@ -46,5 +48,17 @@ public class NotificationController {
 
         notificationService.deleteNotification(id);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
+
+
+    @GetMapping("/notify/{userId}")
+    public ResponseEntity<List<NotificationResponseDto>> findNotificationByUserId(
+            @PathVariable Long userId
+    ){
+        return ResponseEntity.ok(
+                notificationService.getALlNotificationBYUserId(userId)
+                        .stream()
+                        .map(NotificationMapper::toDto)
+                        .toList());
     }
 }

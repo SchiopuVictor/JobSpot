@@ -13,7 +13,6 @@ public class ApplicationMapper {
                 .internshipTitle(application.getInternship().getTitle())
                 .cvName(application.getCv().getFileName())
                 .appliedAt(application.getAppliedAt())
-                .status(application.getStatus())
                 .build();
     }
 
