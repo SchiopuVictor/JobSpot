@@ -1,10 +1,10 @@
 import '../styles/Internshipuri.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import black from '../assets/black.jpg';
 import { jwtDecode } from 'jwt-decode';
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { getInternships } from '../config/internshipConfig.jsx';
+import { getInternshipsOrderedByAParameter, internshipFilters } from '../config/internshipConfig.jsx';
 
 const SALARY_MAX = 20000;
 const SALARY_STEP = 100;
@@ -15,23 +15,72 @@ function Internshipuri() {
 
     const [min, setMin] = useState(0);
     const [max, setMax] = useState(SALARY_MAX);
+    const [workingSchedule,setWorkingSchedule] = useState([]);
     const [error, setError] = useState("");
     const [allInternships, setAllInternships] = useState([]);
+    const [sortBy, setSortBy] = useState("");
+    const [searchText, setSearchText] = useState("");
 
-    const decodeToken = accessToken ? jwtDecode(accessToken) : null;
+    const decodeToken = useMemo(
+        () => (accessToken ? jwtDecode(accessToken) : null),
+        [accessToken]
+    );
+
+    function handleCheckbox(value,curetValue,setValues){
+        if(curetValue.includes(value)){
+            setValues(curetValue.filter(item=>item!==value));
+        }else{
+            setValues([...curetValue,value]);
+        }
+    }
+
+    async function searchInternships() {
+         try {
+        const filters = {
+            workingSchedule
+        };
+
+        const response = await internshipFilters(filters);
+
+        setAllInternships(response.data);
+        setError("");
+    } catch (err) {
+        console.log(err);
+        setError("Nu am putut aplica filtrele.");
+    }
+    }
+
 
     useEffect(() => {
         async function fetchInternships() {
             try {
-                const response = await getInternships();
+                const response = await getInternshipsOrderedByAParameter(sortBy);
                 setAllInternships(response.data);
+                setError("");
             } catch (err) {
                 console.log(err?.response?.data?.message || "Încărcarea internshipurilor a eșuat!");
                 setError("Nu am putut încărca internshipurile. Încearcă din nou.");
             }
         }
         fetchInternships();
-    }, []);
+    }, [sortBy]);
+
+
+    const visibleInternships = useMemo(() => {
+        const q = searchText.trim().toLowerCase();
+        return allInternships.filter((i) => {
+            const salary = Number(i.salary) || 0;
+            const inRange = salary >= min && salary <= max;
+            const matchesText =
+                !q ||
+                i.title?.toLowerCase().includes(q) ||
+                i.companyName?.toLowerCase().includes(q) ||
+                i.location?.toLowerCase().includes(q);
+            return inRange && matchesText;
+        });
+    }, [allInternships, searchText, min, max]);
+
+    const toggleSort = (value) => setSortBy(sortBy === value ? "" : value);
 
     const minPercent = (min / SALARY_MAX) * 100;
     const maxPercent = (max / SALARY_MAX) * 100;
@@ -41,17 +90,18 @@ function Internshipuri() {
 
             <div className="int-search">
 
-                <div className="int-search-item">
+                <div className="int-search-item int-search-input">
                     <svg className="int-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <circle cx="11" cy="11" r="7" />
                         <path d="M20 20l-3.5-3.5" />
                     </svg>
-                    <select name="selectInternship" aria-label="Search">
-                        <option value="">Search</option>
-                        <option value="Designer">Designer</option>
-                        <option value="Developer">Developer</option>
-                        <option value="Backend">Backend</option>
-                    </select>
+                    <input
+                        type="text"
+                        placeholder="Caută internship..."
+                        value={searchText}
+                        onChange={(e) => setSearchText(e.target.value)}
+                        aria-label="Caută internship"
+                    />
                 </div>
 
                 <span className="int-divider" />
@@ -61,12 +111,13 @@ function Internshipuri() {
                         <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
                         <circle cx="12" cy="10" r="2.5" />
                     </svg>
-                    <select name="selectLocation" aria-label="Location">
-                        <option value="">Location</option>
-                        <option value="Designer">Designer</option>
-                        <option value="Developer">Developer</option>
-                        <option value="Backend">Backend</option>
-                    </select>
+                    <button
+                        type="button"
+                        className={sortBy === "location" ? "active" : ""}
+                        onClick={() => toggleSort("location")}
+                    >
+                        Location
+                    </button>
                 </div>
 
                 <span className="int-divider" />
@@ -76,12 +127,13 @@ function Internshipuri() {
                         <rect x="3" y="7" width="18" height="13" rx="2" />
                         <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
                     </svg>
-                    <select name="selectExperience" aria-label="Experience">
-                        <option value="">Experience</option>
-                        <option value="Designer">Designer</option>
-                        <option value="Developer">Developer</option>
-                        <option value="Backend">Backend</option>
-                    </select>
+                    <button
+                        type="button"
+                        className={sortBy === "duration" ? "active" : ""}
+                        onClick={() => toggleSort("duration")}
+                    >
+                        Duration
+                    </button>
                 </div>
 
                 <span className="int-divider" />
@@ -91,12 +143,13 @@ function Internshipuri() {
                         <rect x="2" y="6" width="20" height="12" rx="2" />
                         <circle cx="12" cy="12" r="2.5" />
                     </svg>
-                    <select name="selectSalary" aria-label="Salary">
-                        <option value="">Salary</option>
-                        <option value="Designer">Designer</option>
-                        <option value="Developer">Developer</option>
-                        <option value="Backend">Backend</option>
-                    </select>
+                    <button
+                        type="button"
+                        className={sortBy === "salary" ? "active" : ""}
+                        onClick={() => toggleSort("salary")}
+                    >
+                        Salary
+                    </button>
                 </div>
 
                 <span className="int-divider" />
@@ -165,10 +218,19 @@ function Internshipuri() {
 
                         <div className="int-filter-group">
                             <h3>Working schedule</h3>
-                            <label className="int-filter-option"><input type="checkbox" /> Full time</label>
-                            <label className="int-filter-option"><input type="checkbox" /> Part time</label>
-                            <label className="int-filter-option"><input type="checkbox" /> Project work</label>
-                            <label className="int-filter-option"><input type="checkbox" /> Volunteering</label>
+                            <label className="int-filter-option">
+                                <input type="checkbox" 
+                                    value={"Full time"}
+                                    checked = {workingSchedule.includes("Full time")}
+                                    onChange={()=>handleCheckbox("Full time",workingSchedule,setWorkingSchedule)}
+                                    /> Full time
+                            </label>
+                            <label className="int-filter-option">
+                                <input type="checkbox" /> Part time</label>
+                            <label className="int-filter-option">
+                                <input type="checkbox" /> Project work</label>
+                            <label className="int-filter-option">
+                                <input type="checkbox" /> Volunteering</label>
                         </div>
 
                         <div className="int-filter-group">
@@ -178,6 +240,13 @@ function Internshipuri() {
                             <label className="int-filter-option"><input type="checkbox" /> Shift work</label>
                             <label className="int-filter-option"><input type="checkbox" /> Remote work</label>
                         </div>
+                        <div className='applay-fitlers'>
+                            <button 
+                                onClick={searchInternships}
+                            >  
+                                Applay Filters
+                            </button>
+                        </div>
                     </div>
                 </aside>
 
@@ -185,21 +254,33 @@ function Internshipuri() {
                     <div className="int-results-head">
                         <div className="int-results-title">
                             <h2>Recommended jobs</h2>
-                            <span className="int-count">{allInternships.length}</span>
+                            <span className="int-count">{visibleInternships.length}</span>
                         </div>
                         <div className="int-sort">
                             <span>Sort by:</span>
-                            <select name="sortBy" aria-label="Sort by">
-                                <option value="">Last updated</option>
-                                <option value="salary">Salary</option>
-                            </select>
+                            <div className="int-sort-options">
+                                <button
+                                    type="button"
+                                    className={sortBy === "" ? "active" : ""}
+                                    onClick={() => setSortBy("")}
+                                >
+                                    Last updated
+                                </button>
+                                <button
+                                    type="button"
+                                    className={sortBy === "salary" ? "active" : ""}
+                                    onClick={() => setSortBy("salary")}
+                                >
+                                    Salary
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                     {error && <p className="int-error">{error}</p>}
 
                     <div className="int-grid">
-                        {allInternships.map((intern, index) => (
+                        {visibleInternships.map((intern, index) => (
                             <article className="int-card" key={intern.id}>
                                 <div className={`int-card-top int-tone-${index % 3}`}>
                                     <div className="int-card-head">

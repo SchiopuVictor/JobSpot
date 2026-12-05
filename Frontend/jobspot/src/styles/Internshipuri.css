@@ -9,8 +9,8 @@
     --blue-tint: #E6EDFF;
 }
 
-#root{
- background-color: var(--sand-light);   
+#root {
+    background-color: var(--sand-light);
 }
 
 .int-page {
@@ -22,11 +22,14 @@
     text-align: left;
 }
 
+/* =========================================================
+   BARA DE SEARCH
+   ========================================================= */
 .int-search {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 14px 18px;
+    flex-wrap: nowrap;          /* era wrap: totul pe un singur rând pe desktop */
+    gap: 14px 16px;
     max-width: 1200px;
     margin: 0 auto 32px;
     padding: 14px 28px;
@@ -40,6 +43,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;  
     color: var(--charcoal);
 }
 
@@ -50,33 +54,77 @@
     color: var(--electric-blue);
 }
 
-.int-search select,
-.int-sort select {
+/* campul de text */
+.int-search-input {
+    flex: 1 1 120px;            /* se micșorează când e nevoie */
+    min-width: 120px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease;
+}
+
+.int-search-input input {
+    width: 100%;
     border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--charcoal);
+}
+
+.int-search-input input::placeholder {
+    color: var(--charcoal-soft);
+    opacity: 0.7;
+}
+
+.int-search-input:focus-within {
+    box-shadow: 0 0 0 2px var(--blue-tint);
+}
+
+/* butoanele Location / Duration / Salary */
+.int-search button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 999px;
     background: transparent;
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
     color: var(--charcoal);
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
-.int-search select:focus-visible,
-.int-sort select:focus-visible {
+.int-search button:hover {
+    background-color: var(--blue-tint);
+    color: var(--electric-blue);
+}
+
+.int-search button.active {
+    background-color: var(--electric-blue);
+    color: #fff;
+}
+
+.int-search button:focus-visible {
     outline: 2px solid var(--electric-blue);
     outline-offset: 2px;
-    border-radius: 6px;
 }
 
 .int-divider {
+    flex-shrink: 0;
     width: 1px;
     height: 28px;
     background-color: var(--sand);
 }
 
+/* ---------- Slider salariu ---------- */
 .int-range {
-    flex: 1;
-    min-width: 220px;
+    flex: 0 0 260px;            /* era 0 1 350px */
+    width: 260px;
+    min-width: 0;
+    margin: 0;                  /* era 0 auto, de aceea stătea centrat pe rândul 2 */
 }
 
 .int-range-head {
@@ -184,7 +232,8 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: center;
     gap: 18px;
     padding: 28px 24px;
     border-radius: 24px;
@@ -195,7 +244,6 @@
     isolation: isolate;
 }
 
-/* strat charcoal peste poza, ca textul sa se citeasca */
 .int-promo::before {
     content: "";
     position: absolute;
@@ -210,6 +258,8 @@
     font-weight: 700;
     line-height: 1.25;
     color: var(--sand);
+    text-align: left;
+    width: fit-content;
 }
 
 .int-promo-link {
@@ -251,7 +301,8 @@
     border-top: 1px solid var(--sand-soft);
 }
 
-.int-filter-group:first-of-type {
+/* primul grup, imediat dupa titlu, nu are linie deasupra */
+.int-filter-head + .int-filter-group {
     border-top: none;
     margin-top: 0;
     padding-top: 0;
@@ -279,6 +330,9 @@
     cursor: pointer;
 }
 
+/* =========================================================
+   REZULTATE
+   ========================================================= */
 .int-results-head {
     display: flex;
     justify-content: space-between;
@@ -312,9 +366,45 @@
 .int-sort {
     display: flex;
     align-items: center;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 12px;
     font-size: 14px;
     color: var(--charcoal-soft);
+}
+
+.int-sort-options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.int-sort-options button {
+    padding: 8px 16px;
+    border: 1px solid var(--sand-soft);
+    border-radius: 20px;
+    background-color: #fff;
+    color: var(--charcoal-soft);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.int-sort-options button:hover {
+    border-color: var(--electric-blue);
+    color: var(--electric-blue);
+}
+
+.int-sort-options button.active {
+    background-color: var(--electric-blue);
+    border-color: var(--electric-blue);
+    color: #fff;
+}
+
+.int-sort-options button:focus-visible {
+    outline: 2px solid var(--electric-blue);
+    outline-offset: 2px;
 }
 
 .int-error {
@@ -335,7 +425,7 @@
 
 .int-card {
     display: flex;
-    width: 340px;
+    width: 100%;
     flex-direction: column;
     background-color: #fff;
     border: 1px solid var(--sand-soft);
@@ -442,7 +532,7 @@
     color: var(--charcoal);
 }
 
-/* ---------- Partea de jos ---------- */
+/* ---------- Partea de jos a cardului ---------- */
 .int-card-bottom {
     display: flex;
     justify-content: space-between;
@@ -495,16 +585,22 @@
         grid-template-columns: 1fr;
     }
 
-    .int-divider {
-        display: none;
-    }
-
     .int-search {
+        flex-wrap: wrap;        /* pe ecrane mici se rupe pe mai multe rânduri */
         border-radius: 24px;
         padding: 18px 20px;
     }
 
+    .int-divider {
+        display: none;
+    }
+
+    .int-search-input {
+        flex-basis: 100%;       /* search-ul ocupă tot rândul de sus */
+    }
+
     .int-range {
-        flex-basis: 100%;
+        flex: 1 1 100%;
+        width: 100%;
     }
 }

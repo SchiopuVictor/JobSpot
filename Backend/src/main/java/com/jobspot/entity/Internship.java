@@ -44,7 +44,7 @@ public class Internship {
     private String location;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "type", nullable = false, length = 200)
+    @Column(name = "type")
     private InternshipType type;
 
     @Column(name = "duration")

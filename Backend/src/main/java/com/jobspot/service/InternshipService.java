@@ -1,6 +1,7 @@
 package com.jobspot.service;
 
 import com.jobspot.dto.InternshipRequestDto;
+import com.jobspot.dto.InternshipsFilerDto;
 import com.jobspot.entity.Company;
 import com.jobspot.entity.Internship;
 import com.jobspot.exceptions.CompanyNotFoundException;
@@ -28,9 +29,27 @@ public class InternshipService {
     private final InternshipRepository internshipRepository;
     private final CompanyRepository companyRepository;
 
-    public List<Internship> getAllInternships(){
-        return internshipRepository.findAll();
+    public List<Internship> internshipsFilter(InternshipsFilerDto filter){
+        return internshipRepository.findAll()
+                .stream()
+                .filter(intern->
+                        filter.getWorkingSchedule().isEmpty()||
+                        filter.getWorkingSchedule().stream()
+                                .anyMatch(filter.getWorkingSchedule()::contains))
+                .toList();
     }
+
+    public List<Internship> sortByParameter(String sortParameter){
+
+        return switch (sortParameter) {
+            case "location" -> internshipRepository.findAllByOrderByLocationAsc();
+            case "duration" -> internshipRepository.findAllByOrderByDurationAsc();
+            case "salary" -> internshipRepository.findAllByOrderBySalaryAsc();
+            default -> internshipRepository.findAll();
+        };
+    }
+
+
 
     @Transactional
     public Internship createInternship(InternshipRequestDto request,

@@ -1,4 +1,3 @@
-import axios from "axios";
 import api from "./axiosConfig";
 
 export async function postInternship(formData) {
@@ -17,10 +16,14 @@ export async function postInternship(formData) {
     return api.post("/internship", data);
 }
 
-export function getInternships(){
-    return api.get(`/internship/all`);
-}
-
 export function getIntershipById(id){
     return api.get(`/internship/${id}`);
+}
+
+export function getInternshipsOrderedByAParameter(parameter){
+    return api.get(`/internship/parameter/${parameter}`);
+}
+
+export function internshipFilters(filter){
+    return api.post(`/internship/filter/${filter}`)
 }

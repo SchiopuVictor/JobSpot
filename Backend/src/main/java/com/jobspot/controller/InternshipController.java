@@ -2,6 +2,8 @@ package com.jobspot.controller;
 
 import com.jobspot.dto.InternshipRequestDto;
 import com.jobspot.dto.InternshipResponseDto;
+import com.jobspot.dto.InternshipsFilerDto;
+import com.jobspot.entity.Internship;
 import com.jobspot.mapper.InternshipMapper;
 import com.jobspot.service.InternshipService;
 import jakarta.validation.Valid;
@@ -21,6 +23,22 @@ public class InternshipController {
 
     private final InternshipService internshipService;
 
+    @GetMapping("/parameter/{sortParameter}")
+    public ResponseEntity<List<InternshipResponseDto>> getInternshipsSortedByParameter(
+            @PathVariable String sortParameter)
+    {
+        return ResponseEntity.ok(internshipService
+                .sortByParameter(sortParameter)
+                .stream()
+                .map(InternshipMapper::toDto)
+                .toList());
+    }
+
+    @PostMapping("/filter")
+    public ResponseEntity<List<Internship>> filterHotels(@RequestBody InternshipsFilerDto filters) {
+        return ResponseEntity.ok(internshipService.internshipsFilter(filters));
+    }
+
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<InternshipResponseDto> createInternship
             (@Valid @RequestPart("internship") InternshipRequestDto request,
@@ -32,15 +50,6 @@ public class InternshipController {
                 .toDto(internshipService.createInternship(request,file)));
     }
 
-    @GetMapping("/all")
-    public ResponseEntity<List<InternshipResponseDto>> getAllInternships(){
-        return ResponseEntity.ok(
-                internshipService
-                        .getAllInternships()
-                        .stream()
-                        .map(InternshipMapper::toDto)
-                        .toList());
-    }
 
     @GetMapping("/{id}")
     public ResponseEntity<InternshipResponseDto> getInternship(@PathVariable Long id){
