@@ -35,8 +35,11 @@ public class InternshipController {
     }
 
     @PostMapping("/filter")
-    public ResponseEntity<List<Internship>> filterHotels(@RequestBody InternshipsFilerDto filters) {
-        return ResponseEntity.ok(internshipService.internshipsFilter(filters));
+    public ResponseEntity<List<InternshipResponseDto>> filterHotels(@RequestBody InternshipsFilerDto filters) {
+        return ResponseEntity.ok(internshipService.internshipsFilter(filters)
+                .stream()
+                .map(InternshipMapper::toDto)
+                .toList());
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

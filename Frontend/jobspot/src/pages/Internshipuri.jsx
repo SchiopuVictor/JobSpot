@@ -16,6 +16,7 @@ function Internshipuri() {
     const [min, setMin] = useState(0);
     const [max, setMax] = useState(SALARY_MAX);
     const [workingSchedule,setWorkingSchedule] = useState([]);
+    const [employmentType,setEmploymentType] = useState([]);
     const [error, setError] = useState("");
     const [allInternships, setAllInternships] = useState([]);
     const [sortBy, setSortBy] = useState("");
@@ -37,11 +38,11 @@ function Internshipuri() {
     async function searchInternships() {
          try {
         const filters = {
-            workingSchedule
+            workingSchedule,
+            employmentType
         };
 
         const response = await internshipFilters(filters);
-
         setAllInternships(response.data);
         setError("");
     } catch (err) {
@@ -226,19 +227,65 @@ function Internshipuri() {
                                     /> Full time
                             </label>
                             <label className="int-filter-option">
-                                <input type="checkbox" /> Part time</label>
+                                <input type="checkbox"
+                                        value={"Part time"}
+                                        checked={workingSchedule.includes("Part time")}
+                                        onChange={()=>handleCheckbox("Part time",workingSchedule,setWorkingSchedule)}
+                                /> 
+                                    Part time
+                                </label>
                             <label className="int-filter-option">
-                                <input type="checkbox" /> Project work</label>
+                                <input type="checkbox"
+                                    value={"Project work"}
+                                    checked = {workingSchedule.includes("Project work")}
+                                    onChange={()=>handleCheckbox("Project work",workingSchedule,setWorkingSchedule)}
+                                /> 
+                                    Project work
+                                </label>
                             <label className="int-filter-option">
-                                <input type="checkbox" /> Volunteering</label>
+                                <input type="checkbox"
+                                        value={"Volunteering"}
+                                        checked={workingSchedule.includes("Volunteering")}
+                                        onChange={()=>handleCheckbox("Volunteering",workingSchedule,setWorkingSchedule)}
+                                    /> 
+                                    Volunteering
+                                </label>
                         </div>
 
                         <div className="int-filter-group">
                             <h3>Employment type</h3>
-                            <label className="int-filter-option"><input type="checkbox" /> Full day</label>
-                            <label className="int-filter-option"><input type="checkbox" /> Flexible schedule</label>
-                            <label className="int-filter-option"><input type="checkbox" /> Shift work</label>
-                            <label className="int-filter-option"><input type="checkbox" /> Remote work</label>
+                            <label className="int-filter-option">
+                                <input type="checkbox" 
+                                    value={"Remote"}
+                                    checked={employmentType.includes("Remote")}
+                                    onChange={()=>handleCheckbox("Remote",employmentType,setEmploymentType)}
+                                /> 
+                                    Remote
+                            </label>
+                            <label className="int-filter-option">
+                                <input type="checkbox" 
+                                    value={"Hybrid"}
+                                    checked={employmentType.includes("Hybrid")}
+                                    onChange={()=>handleCheckbox("Hybrid",employmentType,setEmploymentType)}
+                                /> 
+                                    Hybrid
+                                </label>
+                            <label className="int-filter-option">
+                                <input type="checkbox" 
+                                    value={"Shift work"}
+                                    checked={employmentType.includes("Shift work")}
+                                    onChange={()=>handleCheckbox("Shift work",employmentType,setEmploymentType)}
+                                /> 
+                                    Shift work
+                            </label>
+                            <label className="int-filter-option">
+                                <input type="checkbox" 
+                                    value={"On_Site"}
+                                    checked={employmentType.includes("On_Site")}
+                                    onChange={()=>handleCheckbox("On_Site",employmentType,setEmploymentType)}
+                                /> 
+                                    On_Site
+                            </label>
                         </div>
                         <div className='applay-fitlers'>
                             <button 

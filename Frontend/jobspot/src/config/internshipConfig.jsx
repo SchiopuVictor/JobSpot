@@ -25,5 +25,5 @@ export function getInternshipsOrderedByAParameter(parameter){
 }
 
 export function internshipFilters(filter){
-    return api.post(`/internship/filter/${filter}`)
+    return api.post(`/internship/filter`,filter)
 }

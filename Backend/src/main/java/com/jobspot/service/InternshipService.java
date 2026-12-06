@@ -29,13 +29,13 @@ public class InternshipService {
     private final InternshipRepository internshipRepository;
     private final CompanyRepository companyRepository;
 
-    public List<Internship> internshipsFilter(InternshipsFilerDto filter){
-        return internshipRepository.findAll()
-                .stream()
+    public List<Internship> internshipsFilter(InternshipsFilerDto filters){
+        return internshipRepository.findAll().stream()
                 .filter(intern->
-                        filter.getWorkingSchedule().isEmpty()||
-                        filter.getWorkingSchedule().stream()
-                                .anyMatch(filter.getWorkingSchedule()::contains))
+                        filters.getWorkingSchedule().isEmpty()||
+                        intern.getWorkingSchedule().contains(intern.getWorkingSchedule()))
+                .filter(intern->
+                        filters.getEmploymentType().contains(intern.getType()))
                 .toList();
     }
 
