@@ -23,19 +23,10 @@ public class InternshipController {
 
     private final InternshipService internshipService;
 
-    @GetMapping("/parameter/{sortParameter}")
-    public ResponseEntity<List<InternshipResponseDto>> getInternshipsSortedByParameter(
-            @PathVariable String sortParameter)
-    {
-        return ResponseEntity.ok(internshipService
-                .sortByParameter(sortParameter)
-                .stream()
-                .map(InternshipMapper::toDto)
-                .toList());
-    }
-
     @PostMapping("/filter")
-    public ResponseEntity<List<InternshipResponseDto>> filterHotels(@RequestBody InternshipsFilerDto filters) {
+    public ResponseEntity<List<InternshipResponseDto>> filterHotels(
+            @RequestBody InternshipsFilerDto filters)
+    {
         return ResponseEntity.ok(internshipService.internshipsFilter(filters)
                 .stream()
                 .map(InternshipMapper::toDto)

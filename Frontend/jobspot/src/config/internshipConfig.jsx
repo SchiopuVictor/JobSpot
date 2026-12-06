@@ -20,10 +20,6 @@ export function getIntershipById(id){
     return api.get(`/internship/${id}`);
 }
 
-export function getInternshipsOrderedByAParameter(parameter){
-    return api.get(`/internship/parameter/${parameter}`);
-}
-
 export function internshipFilters(filter){
     return api.post(`/internship/filter`,filter)
 }

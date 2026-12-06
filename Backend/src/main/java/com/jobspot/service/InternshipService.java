@@ -19,6 +19,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -30,22 +31,36 @@ public class InternshipService {
     private final CompanyRepository companyRepository;
 
     public List<Internship> internshipsFilter(InternshipsFilerDto filters){
-        return internshipRepository.findAll().stream()
+       List<Internship> filteredInternships =  internshipRepository.findAll().stream()
                 .filter(intern->
                         filters.getWorkingSchedule().isEmpty()||
-                        intern.getWorkingSchedule().contains(intern.getWorkingSchedule()))
+                        filters.getWorkingSchedule().contains(intern.getWorkingSchedule()))
                 .filter(intern->
+                        filters.getEmploymentType().isEmpty()||
                         filters.getEmploymentType().contains(intern.getType()))
-                .toList();
-    }
+                .filter(intern->
+                        filters.getInternshipStatus().isEmpty()||
+                        filters.getInternshipStatus().contains(intern.getStatus()))
+               .toList();
 
-    public List<Internship> sortByParameter(String sortParameter){
+        if(filters.getSortParameter()==null){
+            return filteredInternships;
+        }
 
-        return switch (sortParameter) {
-            case "location" -> internshipRepository.findAllByOrderByLocationAsc();
-            case "duration" -> internshipRepository.findAllByOrderByDurationAsc();
-            case "salary" -> internshipRepository.findAllByOrderBySalaryAsc();
-            default -> internshipRepository.findAll();
+        return switch (filters.getSortParameter()) {
+            case "location" -> filteredInternships
+                                .stream()
+                                .sorted(Comparator.comparing(Internship::getLocation))
+                                .toList();
+            case "duration" -> filteredInternships
+                                .stream()
+                                .sorted(Comparator.comparing(Internship::getDuration))
+                                .toList();
+            case "salary" -> filteredInternships
+                                .stream()
+                                .sorted(Comparator.comparing(Internship::getSalary))
+                                .toList();
+            default -> filteredInternships;
         };
     }
 

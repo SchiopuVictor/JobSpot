@@ -1,10 +1,11 @@
 import '../styles/Internshipuri.css';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import black from '../assets/black.jpg';
 import { jwtDecode } from 'jwt-decode';
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { getInternshipsOrderedByAParameter, internshipFilters } from '../config/internshipConfig.jsx';
+import { internshipFilters } from '../config/internshipConfig.jsx';
+import { useQuery } from "@tanstack/react-query";
 
 const SALARY_MAX = 20000;
 const SALARY_STEP = 100;
@@ -12,15 +13,36 @@ const SALARY_STEP = 100;
 function Internshipuri() {
     const navigate = useNavigate();
     const { accessToken } = useAuth();
-
+    const [appliedFilters, setAppliedFilters] = useState({
+        workingSchedule: [],
+        employmentType: [],
+        internshipStatus: []
+    });
     const [min, setMin] = useState(0);
     const [max, setMax] = useState(SALARY_MAX);
     const [workingSchedule,setWorkingSchedule] = useState([]);
     const [employmentType,setEmploymentType] = useState([]);
-    const [error, setError] = useState("");
-    const [allInternships, setAllInternships] = useState([]);
+    const [internshipStatus,setInternshipStatus] = useState([]);
     const [sortBy, setSortBy] = useState("");
     const [searchText, setSearchText] = useState("");
+
+    const {
+        data: allInternships = [],
+        isPending,
+        isError,
+    } = useQuery({
+        queryKey: ["internships", appliedFilters, sortBy],
+
+        queryFn: async () => {
+            const filters = {
+                ...appliedFilters,
+                sortParameter: sortBy
+            };
+
+            const response = await internshipFilters(filters);
+            return response.data;
+        }
+    });
 
     const decodeToken = useMemo(
         () => (accessToken ? jwtDecode(accessToken) : null),
@@ -34,38 +56,13 @@ function Internshipuri() {
             setValues([...curetValue,value]);
         }
     }
-
-    async function searchInternships() {
-         try {
-        const filters = {
-            workingSchedule,
-            employmentType
-        };
-
-        const response = await internshipFilters(filters);
-        setAllInternships(response.data);
-        setError("");
-    } catch (err) {
-        console.log(err);
-        setError("Nu am putut aplica filtrele.");
-    }
-    }
-
-
-    useEffect(() => {
-        async function fetchInternships() {
-            try {
-                const response = await getInternshipsOrderedByAParameter(sortBy);
-                setAllInternships(response.data);
-                setError("");
-            } catch (err) {
-                console.log(err?.response?.data?.message || "Încărcarea internshipurilor a eșuat!");
-                setError("Nu am putut încărca internshipurile. Încearcă din nou.");
-            }
-        }
-        fetchInternships();
-    }, [sortBy]);
-
+    function searchInternships() {
+    setAppliedFilters({
+        workingSchedule,
+        employmentType,
+        internshipStatus
+    });
+}
 
     const visibleInternships = useMemo(() => {
         const q = searchText.trim().toLowerCase();
@@ -284,8 +281,36 @@ function Internshipuri() {
                                     checked={employmentType.includes("On_Site")}
                                     onChange={()=>handleCheckbox("On_Site",employmentType,setEmploymentType)}
                                 /> 
-                                    On_Site
+                                    On Site
                             </label>
+                        </div>
+                        <div className='int-filter-group'>
+                            <h3>Status</h3>
+                            <label className='int-filter-option'>
+                                <input type="checkbox"
+                                    value = {"Active"}
+                                    checked={internshipStatus.includes("Active")}
+                                    onChange={()=>handleCheckbox("Active",internshipStatus,setInternshipStatus)}
+                                />
+                                    Active
+                            </label>
+                            <label className='int-filter-option'>
+                                <input type="checkbox"
+                                    value = {"Closed"}
+                                    checked={internshipStatus.includes("Closed")}
+                                    onChange={()=>handleCheckbox("Closed",internshipStatus,setInternshipStatus)}
+                                />
+                                    Closed
+                            </label>
+                            <label className='int-filter-option'>
+                                <input type="checkbox"
+                                    value = {"Expired"}
+                                    checked={internshipStatus.includes("Expired")}
+                                    onChange={()=>handleCheckbox("Expired",internshipStatus,setInternshipStatus)}
+                                />
+                                    Expired
+                            </label>
+
                         </div>
                         <div className='applay-fitlers'>
                             <button 
@@ -324,8 +349,8 @@ function Internshipuri() {
                         </div>
                     </div>
 
-                    {error && <p className="int-error">{error}</p>}
-
+                    {isError && <p className="int-error">Nu am putut încărca internshipurile</p>}
+                    {isPending && <p>Se încarcă internshipurile...</p>}
                     <div className="int-grid">
                         {visibleInternships.map((intern, index) => (
                             <article className="int-card" key={intern.id}>

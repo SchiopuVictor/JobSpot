@@ -604,3 +604,29 @@
         width: 100%;
     }
 }
+
+.applay-fitlers {
+    margin-top: 10px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.applay-fitlers button{
+    padding: 10px 22px;
+    border-radius: 999px;
+    border:none;
+    color: #fff;
+    background-color: var(--electric-blue);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.applay-fitlers button:hover{
+    color: var(--blue-tint);
+    background-color: var(--charcoal);
+}
