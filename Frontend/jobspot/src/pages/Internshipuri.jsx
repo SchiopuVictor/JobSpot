@@ -16,6 +16,7 @@ function Internshipuri() {
     const [appliedFilters, setAppliedFilters] = useState({
         workingSchedule: [],
         employmentType: [],
+        paymentStatus: [],
         internshipStatus: []
     });
     const [min, setMin] = useState(0);
@@ -23,6 +24,7 @@ function Internshipuri() {
     const [workingSchedule,setWorkingSchedule] = useState([]);
     const [employmentType,setEmploymentType] = useState([]);
     const [internshipStatus,setInternshipStatus] = useState([]);
+    const [paymentStatus,setPaymentStatus] = useState([]);
     const [sortBy, setSortBy] = useState("");
     const [searchText, setSearchText] = useState("");
 
@@ -60,7 +62,8 @@ function Internshipuri() {
     setAppliedFilters({
         workingSchedule,
         employmentType,
-        internshipStatus
+        internshipStatus,
+        paymentStatus
     });
 }
 
@@ -285,7 +288,7 @@ function Internshipuri() {
                             </label>
                         </div>
                         <div className='int-filter-group'>
-                            <h3>Status</h3>
+                            <h3>Internship Status</h3>
                             <label className='int-filter-option'>
                                 <input type="checkbox"
                                     value = {"Active"}
@@ -310,7 +313,33 @@ function Internshipuri() {
                                 />
                                     Expired
                             </label>
-
+                        </div>
+                        <div className='int-filter-group'>
+                            <h3>Payment Type</h3>
+                            <label className='int-filter-option'>
+                                <input type="checkbox"
+                                    value = {"Paid"}
+                                    checked={paymentStatus.includes("Paid")}
+                                    onChange={()=>handleCheckbox("Paid",paymentStatus,setPaymentStatus)}
+                                />
+                                    Paid
+                            </label>
+                            <label className='int-filter-option'>
+                                <input type="checkbox"
+                                    value = {"Unpaid"}
+                                    checked={paymentStatus.includes("Unpaid")}
+                                    onChange={()=>handleCheckbox("Unpaid",paymentStatus,setPaymentStatus)}
+                                />
+                                    Unpaid
+                            </label>
+                            <label className='int-filter-option'>
+                                <input type="checkbox"
+                                    value = {"Negotiable"}
+                                    checked={paymentStatus.includes("Negotiable")}
+                                    onChange={()=>handleCheckbox("Negotiable",paymentStatus,setPaymentStatus)}
+                                />
+                                    Negotiable
+                            </label>
                         </div>
                         <div className='applay-fitlers'>
                             <button 
@@ -333,17 +362,10 @@ function Internshipuri() {
                             <div className="int-sort-options">
                                 <button
                                     type="button"
-                                    className={sortBy === "" ? "active" : ""}
-                                    onClick={() => setSortBy("")}
+                                    className={sortBy === "Recently" ? "active" : ""}
+                                    onClick={() => setSortBy("Recently")}
                                 >
                                     Last updated
-                                </button>
-                                <button
-                                    type="button"
-                                    className={sortBy === "salary" ? "active" : ""}
-                                    onClick={() => setSortBy("salary")}
-                                >
-                                    Salary
                                 </button>
                             </div>
                         </div>
@@ -376,7 +398,7 @@ function Internshipuri() {
                                     </div>
 
                                     <div className="int-tags">
-                                        {[intern.type, intern.working_schedule, intern.duration, intern.status]
+                                        {[intern.type, intern.paymentStatus, intern.duration, intern.status]
                                             .filter(Boolean)
                                             .map((tag, i) => (
                                                 <span className="int-tag" key={i}>{tag}</span>

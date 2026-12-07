@@ -41,6 +41,9 @@ public class InternshipService {
                 .filter(intern->
                         filters.getInternshipStatus().isEmpty()||
                         filters.getInternshipStatus().contains(intern.getStatus()))
+               .filter(intern->
+                        filters.getPaymentStatus().isEmpty()||
+                        filters.getPaymentStatus().contains(intern.getPayment()))
                .toList();
 
         if(filters.getSortParameter()==null){
@@ -59,6 +62,10 @@ public class InternshipService {
             case "salary" -> filteredInternships
                                 .stream()
                                 .sorted(Comparator.comparing(Internship::getSalary))
+                                .toList();
+            case "recently" -> filteredInternships
+                                .stream()
+                                .sorted(Comparator.comparing(Internship::getCreatedAt))
                                 .toList();
             default -> filteredInternships;
         };

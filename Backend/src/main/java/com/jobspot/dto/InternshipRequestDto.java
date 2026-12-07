@@ -2,6 +2,7 @@ package com.jobspot.dto;
 
 import com.jobspot.entity.InternshipStatus;
 import com.jobspot.entity.InternshipType;
+import com.jobspot.entity.PaymentStatus;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -22,4 +23,5 @@ public class InternshipRequestDto {
     private BigDecimal salary;
     private LocalDate applicationDeadline;
     private InternshipStatus status;
+    private PaymentStatus paymentStatus;
 }

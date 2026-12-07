@@ -23,3 +23,4 @@ export function getIntershipById(id){
 export function internshipFilters(filter){
     return api.post(`/internship/filter`,filter)
 }
+

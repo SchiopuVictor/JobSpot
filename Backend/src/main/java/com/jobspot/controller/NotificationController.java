@@ -47,7 +47,7 @@ public class NotificationController {
     public ResponseEntity<Void> deleteNotification(@PathVariable Long id){
 
         notificationService.deleteNotification(id);
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        return ResponseEntity.ok().build();
     }
 
 

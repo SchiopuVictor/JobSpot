@@ -9,6 +9,7 @@ public class InternshipMapper {
     public static InternshipResponseDto toDto(Internship internship){
         return InternshipResponseDto.builder()
                 .id(internship.getId())
+                .paymentStatus(internship.getPayment())
                 .company_id(internship.getCompany().getId())
                 .companyName(internship.getCompany().getCompanyName())
                 .working_schedule(internship.getRequirements())
@@ -31,6 +32,7 @@ public class InternshipMapper {
         return Internship.builder()
                 .applicationDeadline(request.getApplicationDeadline())
                 .status(request.getStatus())
+                .payment(request.getPaymentStatus())
                 .imageUrl(request.getImgUrl())
                 .workingSchedule(request.getWorking_schedule())
                 .description(request.getDescription())

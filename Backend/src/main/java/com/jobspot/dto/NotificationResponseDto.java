@@ -14,7 +14,7 @@ import java.time.LocalDate;
 @Builder
 @Data
 public class NotificationResponseDto {
-
+    private long id;
     private long userId;
     private String title;
     private String message;

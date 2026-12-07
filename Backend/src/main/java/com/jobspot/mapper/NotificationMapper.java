@@ -8,6 +8,7 @@ public class NotificationMapper {
 
     public static NotificationResponseDto toDto (Notification notification){
         return NotificationResponseDto.builder()
+                .id(notification.getId())
                 .status(notification.status)
                 .userId(notification.getUser().getId())
                 .createdAt(notification.getCreatedAt())

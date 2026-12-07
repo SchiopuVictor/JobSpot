@@ -66,6 +66,10 @@ public class Internship {
     @Column(name = "status")
     private InternshipStatus status;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name= "payment")
+    private PaymentStatus payment;
+
     @Column(name="img_url")
     private String imageUrl;
 

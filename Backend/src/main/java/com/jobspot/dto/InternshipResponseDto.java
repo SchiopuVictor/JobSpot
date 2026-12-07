@@ -2,6 +2,7 @@ package com.jobspot.dto;
 
 import com.jobspot.entity.InternshipStatus;
 import com.jobspot.entity.InternshipType;
+import com.jobspot.entity.PaymentStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -32,4 +33,6 @@ public class InternshipResponseDto {
     private String imgUrl;
     private LocalDate createdAt;
     private InternshipStatus status;
+    private PaymentStatus paymentStatus;
+    
 }

@@ -27,15 +27,15 @@ public class NotificationService {
     private final NotificationFactory notificationFactory;
 
     @Transactional
-    public Notification studentNotification(User user, String internshipTitle) {
-        return notificationRepository
+    public void studentNotification(User user, String internshipTitle) {
+        notificationRepository
                 .save(notificationFactory.applicationSubmitted(user, internshipTitle));
     }
 
     @Transactional
-    public Notification companyNotification(User company,String internshipTitle, String studentName){
-        return notificationRepository
-                .save(notificationFactory.newApplication(company, internshipTitle,studentName));
+    public void companyNotification(User company, String internshipTitle, String studentName){
+        notificationRepository
+                .save(notificationFactory.newApplication(company, internshipTitle, studentName));
     }
 
 
@@ -85,8 +85,7 @@ public class NotificationService {
         assert principals != null;
         Long userId = Long.valueOf(principals.toString());
 
-        User user =  userRepository.findById(userId).orElseThrow(UserNotFoundExceptions::new);
-        return user;
+        return userRepository.findById(userId).orElseThrow(UserNotFoundExceptions::new);
     }
 
     @Transactional

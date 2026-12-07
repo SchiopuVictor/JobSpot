@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "../styles/Notification.css"
 import { useAuth } from "../context/AuthContext";
 import { jwtDecode } from "jwt-decode";
-import {getAllNotificationByUserId} from "../config/notificationConfig.jsx";
+import {getAllNotificationByUserId,deleteNotification} from "../config/notificationConfig.jsx";
 import { FileCheck, CircleX,BellRing} from "lucide-react";
 
 function Notificari() {
@@ -13,6 +13,16 @@ function Notificari() {
   const {accessToken} = useAuth();
 
   const decodeToken = accessToken ? jwtDecode(accessToken) : null;
+
+  async function deleteNotifications(notificationId){
+        const reponse = await deleteNotification(notificationId);
+        if(reponse.status===200){
+            setNotification(notification
+                .filter((n)=>n.id !== notificationId));
+        }
+
+  }
+
 
   useEffect(()=>{
        async function fetchNotification(){
@@ -80,7 +90,8 @@ function Notificari() {
                 {error && <p className="int-error">{error}</p>}
 
                 {notification.map((intern) =>(
-                    <div key={intern.id} className={`application-container ${intern.status}`} >
+                    <div key={intern.id}
+                         className={`application-container ${intern.status}`} >
                         <div className="aplication">
                             {icons[intern.status]}
                         </div>
@@ -89,7 +100,9 @@ function Notificari() {
                             <h4>{intern.message}</h4>
                         </div>
                         <div className="top-right">
-                            <button className="close-notification">
+                            <button className="close-notification"
+                                    onClick={()=>deleteNotifications(intern?.id)}
+                            >
                                 X
                             </button>
                         </div>
