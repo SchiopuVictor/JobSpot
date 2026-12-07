@@ -1,11 +1,18 @@
 import '../styles/header.css';
 import {useAuth} from '../context/AuthContext';
 import { NavLink, useNavigate } from 'react-router-dom';
-
+import { jwtDecode } from 'jwt-decode';
+import { useMemo } from 'react';
 function HeaderComponent() {
     
     const {accessToken,logout} = useAuth(); 
     const navigate = useNavigate();
+
+    const decodeToken = useMemo(
+        ()=>(accessToken ?jwtDecode(accessToken): null),
+        [accessToken]
+    );
+
     return (
         <div>
             <header className="header">
@@ -34,11 +41,16 @@ function HeaderComponent() {
                                 </NavLink>
                             </li>
 
-                            <li>
-                                <NavLink className="jobspot-link" to="/cv">
-                                    CV
-                                </NavLink>
-                            </li>
+                            {decodeToken?.role ==="Student"?
+                                (<li>
+                                    <NavLink className="jobspot-link" to="/cv">
+                                        CV
+                                    </NavLink>
+                                </li>):
+                                <li>
+                                    
+                                </li>
+                            }
                         </ul>
                     </div>
                     {   
