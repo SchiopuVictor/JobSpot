@@ -130,4 +130,15 @@ public class CvService
 
     }
 
+    public byte[] downloadCv(Long id) throws IOException {
+        Cv cv = cvRepository.findById(id)
+                .orElseThrow(CvNotFoundException::new);
+
+        Path path = Paths.get(cv.getFilePath());
+
+
+        return Files.readAllBytes(path);
+    }
 }
+
+

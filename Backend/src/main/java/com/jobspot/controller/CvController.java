@@ -4,9 +4,8 @@ import com.jobspot.dto.CvResponseDto;
 import com.jobspot.mapper.CvMapper;
 import com.jobspot.service.CvService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.apache.tomcat.util.file.ConfigurationSource;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -52,6 +51,16 @@ public class CvController {
     public ResponseEntity<Void> deleteCv(@PathVariable Long id){
         cvService.deleteCv(id);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
+
+    @GetMapping("/download/{id}")
+    public ResponseEntity<byte[]> downloadCv(@PathVariable long id) throws IOException {
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDisposition(ContentDisposition.attachment().filename("my_cv.pdf").build());
+
+        return ResponseEntity.ok().headers(headers).body(cvService.downloadCv(id));
     }
 
 }
