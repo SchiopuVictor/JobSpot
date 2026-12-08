@@ -22,7 +22,7 @@ public class Cv {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "student_id")
+    @JoinColumn(name = "student_id",unique = true)
     private Student student;
 
     @Column(name = "file_name")

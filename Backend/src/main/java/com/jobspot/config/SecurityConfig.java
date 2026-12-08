@@ -71,6 +71,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE,"/api/notification/{id}").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/company").permitAll()
+                        .requestMatchers(HttpMethod.PUT,"/api/cv/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/student").permitAll()
                         .requestMatchers(HttpMethod.POST,"/api/internship/filter").permitAll()
                         .requestMatchers(HttpMethod.POST,"/api/application").permitAll()

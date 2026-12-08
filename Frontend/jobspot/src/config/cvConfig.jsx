@@ -10,3 +10,10 @@ export function postCv(file) {
 export function getCvById(id){
     return api.get(`/cv/studentcv/${id}`);
 }
+
+export function updateCv(file, id){
+    const formData = new FormData();
+    formData.append("file",file);
+    
+    return api.put(`/cv/${id}`,formData);
+}

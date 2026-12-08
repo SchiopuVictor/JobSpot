@@ -8,4 +8,4 @@ spring:
   jwt:
     secret: ${JWT_SECRET}
     refreshTokenTime: 60400
-    accessTokenTime: 300
+    accessTokenTime: 1000

@@ -1,10 +1,8 @@
 package com.jobspot.controller;
 
-import com.jobspot.dto.CvRequestDto;
 import com.jobspot.dto.CvResponseDto;
 import com.jobspot.mapper.CvMapper;
 import com.jobspot.service.CvService;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -43,12 +41,11 @@ public class CvController {
         return ResponseEntity.ok(CvMapper.toDto(cvService.createCv(file)));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(value = "/{id}",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<CvResponseDto> updateCv(
-            @Valid @RequestBody CvRequestDto request,
-            @PathVariable Long id) {
-        return ResponseEntity.ok(CvMapper.toDto(cvService.updateCv(request, id)));
-
+            @RequestPart("file") MultipartFile file,
+            @PathVariable Long id) throws IOException {
+        return ResponseEntity.status(HttpStatus.OK).body(CvMapper.toDto(cvService.updateCv(file,id)));
     }
 
     @DeleteMapping("/{id}")

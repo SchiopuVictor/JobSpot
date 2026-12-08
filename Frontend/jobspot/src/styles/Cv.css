@@ -110,13 +110,20 @@
     width: 100%;
 }
 
-.block-buttons{
-    gap: 10px;
+.block-buttons {
     display: flex;
     flex-direction: row;
+    gap: 10px;
     width: 100%;
-    align-self: center;
     justify-content: center;
+}
+
+.download,
+.replace {
+    flex: 1;
+    width: auto;
+    height: 40px;
+    position: relative;
 }
 
 .download{
@@ -146,6 +153,7 @@
     justify-content: center;
     align-items: center;
     gap: 5px;
+    position: relative;
     width: 45%;
     background-color: var(--electric-blue);
     color: #fff;
@@ -155,13 +163,21 @@
 }
 
 .replace-svg{
-    fill: #fff;
     display: block;
-    width: 21px;
-    height: 21px;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
     flex-shrink: 0;
 }
 
+.input-replace {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
 
 .bottom-block {
     padding: 10px;

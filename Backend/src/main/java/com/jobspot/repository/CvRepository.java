@@ -9,4 +9,5 @@ import java.util.List;
 @Repository
 public interface CvRepository extends JpaRepository<Cv,Long> {
     List<Cv> findCvByStudentId(Long studentId);
+    boolean existsByStudentId(Long id);
 }

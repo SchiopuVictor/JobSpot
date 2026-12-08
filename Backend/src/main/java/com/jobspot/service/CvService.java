@@ -1,15 +1,15 @@
 package com.jobspot.service;
 
-import com.jobspot.dto.CvRequestDto;
 import com.jobspot.entity.Cv;
 import com.jobspot.entity.Student;
 import com.jobspot.exceptions.CvNotFoundException;
 import com.jobspot.exceptions.StudentNotFoundException;
-import com.jobspot.mapper.CvMapper;
 import com.jobspot.repository.CvRepository;
 import com.jobspot.repository.StudentRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -38,68 +38,88 @@ public class CvService
         return cvRepository.findCvByStudentId(studentId);
     }
 
+    public Cv getCv(Long id){
+        return cvRepository
+                .findById(id).orElseThrow(CvNotFoundException::new);
+    }
+
     @Transactional
     public Cv createCv(MultipartFile file ) throws IOException {
 
+        Result result = getResult(file);
+        Student student = getStudent();
+
+        Cv cv = new Cv();
+
+        if(cvRepository.existsByStudentId(student.getId())){
+           throw new RuntimeException("Student-ul are deja un cv");
+        }
+
+        cv.setFilePath(result.filePath.toString());
+        cv.setUploadedAt(LocalDate.now());
+        cv.setStudent(student);
+        cv.setFileName(result.originalName);
+
+        return cvRepository.save(cv);
+
+    }
+
+    @Transactional
+    public Cv updateCv(MultipartFile file, Long id) throws IOException{
+        Student student = getStudent();
+
+        Cv cv = cvRepository
+                .findById(id).orElseThrow(CvNotFoundException::new);
+
+        if(!Objects.equals(cv.getStudent().getId(), student.getId())){
+            throw new AccessDeniedException("Nu este acelasi student");
+        }
+
+        Result result = getResult(file);
+
+        cv.setFileName(result.originalName());
+        cv.setUploadedAt(LocalDate.now());
+        cv.setFilePath(result.filePath().toString());
+
+        return cvRepository.save(cv);
+
+    }
+
+    private static @NonNull Result getResult(MultipartFile file) throws IOException {
         if(file == null || file.isEmpty()){
-            throw new IllegalArgumentException("Fisierul este gol");
+            throw new IllegalArgumentException("File not exist");
         }
 
-        if (!"application/pdf".equals(file.getContentType())) {
-            throw new IllegalArgumentException("Este permis doar formatul PDF!");
+        if(!"application/pdf".equals(file.getContentType())){
+            throw new IllegalArgumentException("Only pdf format!!");
         }
-
-        Object principal = SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getPrincipal();
-
-        assert principal!=null;
-        Long student_Id = Long.valueOf((principal).toString());
-
-        Student student = studentRepository
-                .findById(student_Id).orElseThrow(StudentNotFoundException::new);
 
         String originalName = file.getOriginalFilename();
-        String storedName = UUID.randomUUID() +".pdf";
+        String storedName = UUID.randomUUID()+".pdf";
 
         Path uploadPath = Paths.get("uploads/cvs");
         Files.createDirectories(uploadPath);
 
         Path filePath = uploadPath.resolve(storedName);
         Files.copy(file.getInputStream(),filePath);
-
-
-        Cv cv = new Cv();
-
-        cv.setStudent(student);
-        cv.setFileName(originalName);
-        cv.setFilePath(filePath.toString());
-        cv.setUploadedAt(LocalDate.now());
-
-        return cvRepository.save(cv);
-
+        return new Result(originalName, filePath);
     }
 
-    public Cv getCv(Long id){
-       return cvRepository
-               .findById(id).orElseThrow(CvNotFoundException::new);
+    private record Result(String originalName, Path filePath) {
     }
 
-    @Transactional
-    public Cv updateCv(CvRequestDto request, Long id){
-        Student student = studentRepository
-                .findById(request.getUser_Id()).orElseThrow(StudentNotFoundException::new);
+    private @NonNull Student getStudent() {
+        Object principal = SecurityContextHolder
+                        .getContext()
+                        .getAuthentication()
+                        .getPrincipal();
 
-        Cv cv = cvRepository
-                .findById(id).orElseThrow(CvNotFoundException::new);
+        assert principal != null;
 
-        cv.setUploadedAt(LocalDate.now());
-        cv.setFileName(request.getFileName());
-        cv.setStudent(student);
+        long userId = Long.parseLong(principal.toString());
 
-        return cvRepository.save(cv);
-
+        return studentRepository
+                .findById(userId).orElseThrow(StudentNotFoundException::new);
     }
 
     @Transactional
