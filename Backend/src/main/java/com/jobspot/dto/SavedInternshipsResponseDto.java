@@ -16,6 +16,6 @@ public class SavedInternshipsResponseDto {
     private long id;
     private long studentId;
     private long internshipId;
-    @JsonFormat(pattern = "yyyy/mm/dd")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate createdAt;
 }

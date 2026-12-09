@@ -509,6 +509,13 @@
     color: var(--electric-blue);
 }
 
+.int-bookmark.saved {
+    fill: white;
+    color: white;
+}
+
+
+
 .int-card-logo {
     width: 48px;
     height: 48px;

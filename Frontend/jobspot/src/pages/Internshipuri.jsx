@@ -6,11 +6,14 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { internshipFilters } from '../config/internshipConfig.jsx';
 import { useQuery } from "@tanstack/react-query";
+import {Bookmark} from "lucide-react";
+import {useSavedInternships} from "../context/SaveContext.jsx"; 
 
 const SALARY_MAX = 20000;
 const SALARY_STEP = 100;
 
 function Internshipuri() {
+    const { savedInternship, handleSaved } = useSavedInternships();
     const navigate = useNavigate();
     const { accessToken } = useAuth();
     const [appliedFilters, setAppliedFilters] = useState({
@@ -52,20 +55,20 @@ function Internshipuri() {
     );
 
     function handleCheckbox(value,curetValue,setValues){
-        if(curetValue.includes(value)){
-            setValues(curetValue.filter(item=>item!==value));
-        }else{
-            setValues([...curetValue,value]);
+            if(curetValue.includes(value)){
+                setValues(curetValue.filter(item=>item!==value));
+            }else{
+                setValues([...curetValue,value]);
+            }
         }
+        function searchInternships() {
+        setAppliedFilters({
+            workingSchedule,
+            employmentType,
+            internshipStatus,
+            paymentStatus
+        });
     }
-    function searchInternships() {
-    setAppliedFilters({
-        workingSchedule,
-        employmentType,
-        internshipStatus,
-        paymentStatus
-    });
-}
 
     const visibleInternships = useMemo(() => {
         const q = searchText.trim().toLowerCase();
@@ -384,9 +387,18 @@ function Internshipuri() {
                                             <h2 className="int-card-company">{intern.companyName}</h2>
                                         </div>
                                         <div className="int-card-side">
-                                            <svg className="int-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                                                <path d="M6 3h12v18l-6-4-6 4z" />
-                                            </svg>
+                                            <Bookmark 
+                                                className={`int-bookmark ${
+                                                    savedInternship.some(
+                                                        saved => saved.internshipId === intern.id
+                                                    ) ? "saved" : ""
+                                                }`} 
+                                                
+                                                onClick=
+                                                    {()=>
+                                                        {handleSaved(intern.id)}
+                                                    }
+                                                />
                                             <img
                                                 className="int-card-logo"
                                                 src={intern.imgUrl

@@ -31,7 +31,7 @@ public class SaveInternshipController {
             @PathVariable Long internshipId
     ){
         saveInternshipService.deleteSavedInternship(internshipId);
-        return ResponseEntity.badRequest().build();
+        return ResponseEntity.ok().build();
     }
 
     @GetMapping("/all")

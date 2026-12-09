@@ -17,11 +17,11 @@ public class SavedInternship {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "student_id",unique = true)
+    @JoinColumn(name = "student_id")
     private Student student;
 
     @ManyToOne
-    @JoinColumn(name = "internship_id",unique = true)
+    @JoinColumn(name = "internship_id")
     private Internship internship;
 
     @Column(name = "saved_at")

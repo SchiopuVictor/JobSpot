@@ -20,11 +20,9 @@ export function AuthProvider({children}){
         function handelLogout(){
             logout();
         }
-
+        
         window.addEventListener("auth:logout",handelLogout);
-        return () => {
-            window.removeEventListener("auth:logout",handelLogout);
-        };
+        window.removeEventListener("auth:logout",handelLogout);
     },[]);
 
     return (

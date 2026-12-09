@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import {useParams } from 'react-router-dom';
 import '../styles/InternshipDetails.css'
 import { useEffect, useState } from 'react';
 import {getIntershipById} from '../config/internshipConfig.jsx';
@@ -8,11 +8,14 @@ import { useAuth } from "../context/AuthContext";
 import { postApplication } from '../config/applicatipnConfig.jsx';
 import { postCv } from '../config/cvConfig.jsx';
 import {getCvById} from "../config/cvConfig.jsx";
-import {CircleDollarSign} from "lucide-react";
+import {CircleDollarSign,Bookmark} from "lucide-react";
+import {useSavedInternships} from "../context/SaveContext.jsx"; 
 
 function InternshipDetails(){
+    const { savedInternship, handleSaved } = useSavedInternships();
     const { accessToken } = useAuth();
     const {id} = useParams();
+    
     const [error, setError] = useState("");
     const [showModal,setShowModal] = useState(false);
     const [internship, setInternships] = useState(null);
@@ -21,7 +24,8 @@ function InternshipDetails(){
     const [selectCv,setSelectCv] = useState(null);
 
     const decodeToken = accessToken ? jwtDecode(accessToken) : null;
-
+    const isSaved = savedInternship.some(
+    saved => saved.internshipId === internship.id);
     const [application,setApplication] = useState({
         cv_id: "",
         internship_id:"",
@@ -256,12 +260,16 @@ function InternshipDetails(){
                                 </div>
                             </div>
                         )}
-                        <Link className='save-btn'>
-                            <svg className="save-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                                <path d="M6 3h12v18l-6-4-6 4z" />
-                            </svg>
-                            Save internship
-                        </Link>
+                        <button
+                            className="save-btn"
+                            onClick={() => handleSaved(internship.id)}
+                        >
+                            <Bookmark
+                                className={`int-bookmar ${isSaved ? "saved" : ""}`}
+                            />
+
+                            {isSaved ? "Saved internship" : "Save internship"}
+                        </button>
                     </div>
                 </div>
             </div>

@@ -24,3 +24,15 @@ export function internshipFilters(filter){
     return api.post(`/internship/filter`,filter)
 }
 
+export function saveInternship(internshipId){
+    return api.post(`/saved-internships/${internshipId}`);
+}
+
+export function deleteSavedInternship(internshipId){
+    return api.delete(`/saved-internships/${internshipId}`);
+}
+
+export function getAllSavedInternships(){
+    return api.get(`/saved-internships/all`);
+}
+

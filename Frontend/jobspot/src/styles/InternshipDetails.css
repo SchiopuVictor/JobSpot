@@ -120,6 +120,7 @@
     box-shadow: 0 4px 9px #2f6aff71;
     transition: box-shadow 0.3s ease;
     border-radius: 999px;
+    border: none;
     text-align: center;
     text-decoration: none;
     color: #ffff;
@@ -130,6 +131,11 @@
     background: #fff;
     border-color: #fff;
     color: var(--electric-blue);
+}
+
+.int-bookmar.saved{
+    fill: white;
+    color: white;
 }
 
 .more-info{
