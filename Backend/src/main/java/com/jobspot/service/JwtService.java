@@ -1,7 +1,6 @@
 package com.jobspot.service;
 
 import com.jobspot.config.JwtConfig;
-import com.jobspot.entity.Role;
 import com.jobspot.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;

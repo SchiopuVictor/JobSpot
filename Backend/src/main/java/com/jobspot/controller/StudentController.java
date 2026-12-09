@@ -2,7 +2,6 @@ package com.jobspot.controller;
 
 import com.jobspot.dto.StudentRequestDto;
 import com.jobspot.dto.StudentResponseDto;
-import com.jobspot.entity.Student;
 import com.jobspot.mapper.StudentMapper;
 import com.jobspot.service.StudentService;
 import jakarta.validation.Valid;

@@ -30,12 +30,12 @@ public class StudentService {
     }
 
     public Student getStudent(Long id){
-        Student student = studentRepository.findById(id)
+        User userId = userRepository.findById(id)
                 .orElseThrow(StudentNotFoundException::new);
-        userRepository.findById(student.getUser().getId())
-                .orElseThrow(UserNotFoundExceptions::new);
 
-        return student;
+        return studentRepository.findByUserId(userId.getId())
+                .orElseThrow(StudentNotFoundException::new);
+
     }
 
     @Transactional

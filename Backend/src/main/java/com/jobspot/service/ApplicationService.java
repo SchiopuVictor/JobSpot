@@ -6,7 +6,6 @@ import com.jobspot.exceptions.ApplicationNotFoundException;
 import com.jobspot.exceptions.CvNotFoundException;
 import com.jobspot.exceptions.InternshipNotFoundException;
 import com.jobspot.exceptions.StudentNotFoundException;
-import com.jobspot.factory.NotificationFactory;
 import com.jobspot.mapper.ApplicationMapper;
 import com.jobspot.repository.*;
 import jakarta.transaction.Transactional;
@@ -73,7 +72,7 @@ public class ApplicationService {
         Long userId = Long.valueOf(principal.toString());
 
 
-        Student student = studentRepository.findById(userId)
+        Student student = studentRepository.findByUserId(userId)
                 .orElseThrow(StudentNotFoundException::new);
 
         return new Result(cv, internship, student);

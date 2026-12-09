@@ -3,7 +3,6 @@ package com.jobspot.controller;
 import com.jobspot.dto.InternshipRequestDto;
 import com.jobspot.dto.InternshipResponseDto;
 import com.jobspot.dto.InternshipsFilerDto;
-import com.jobspot.entity.Internship;
 import com.jobspot.mapper.InternshipMapper;
 import com.jobspot.service.InternshipService;
 import jakarta.validation.Valid;

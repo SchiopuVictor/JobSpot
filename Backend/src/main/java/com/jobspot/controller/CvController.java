@@ -4,7 +4,6 @@ import com.jobspot.dto.CvResponseDto;
 import com.jobspot.mapper.CvMapper;
 import com.jobspot.service.CvService;
 import lombok.RequiredArgsConstructor;
-import org.apache.tomcat.util.file.ConfigurationSource;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
