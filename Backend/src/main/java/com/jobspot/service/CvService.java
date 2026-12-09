@@ -19,6 +19,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -32,10 +33,10 @@ public class CvService
 
 
     public List<Cv> getCvByStudentId(long studentId){
-        studentRepository.findById(studentId)
+       Student student = studentRepository.findByUserId(studentId)
                 .orElseThrow(StudentNotFoundException::new);
 
-        return cvRepository.findCvByStudentId(studentId);
+        return cvRepository.findCvByStudentId(student.getId());
     }
 
     public Cv getCv(Long id){
@@ -102,6 +103,7 @@ public class CvService
 
         Path filePath = uploadPath.resolve(storedName);
         Files.copy(file.getInputStream(),filePath);
+
         return new Result(originalName, filePath);
     }
 
@@ -119,7 +121,7 @@ public class CvService
         long userId = Long.parseLong(principal.toString());
 
         return studentRepository
-                .findById(userId).orElseThrow(StudentNotFoundException::new);
+                .findByUserId(userId).orElseThrow(StudentNotFoundException::new);
     }
 
     @Transactional
@@ -135,8 +137,6 @@ public class CvService
                 .orElseThrow(CvNotFoundException::new);
 
         Path path = Paths.get(cv.getFilePath());
-
-
         return Files.readAllBytes(path);
     }
 }

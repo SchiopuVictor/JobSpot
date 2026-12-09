@@ -2,7 +2,7 @@ import {useEffect, useState } from 'react';
 import '../styles/Cv.css';
 import { jwtDecode } from 'jwt-decode';
 import { useAuth } from "../context/AuthContext";
-import {postCv,getCvById, updateCv} from "../config/cvConfig.jsx"; 
+import {postCv,getCvById, updateCv, donwloadCv} from "../config/cvConfig.jsx"; 
 import {RefreshCw,Download} from  "lucide-react";
 
 function Cv() {
@@ -25,11 +25,10 @@ function Cv() {
         async function fetchCvInformation(){
             try{
                 const response = await getCvById(Number(student_id));
-                console.log(response.data);
                 setCv(response.data);
             }catch(err){
                  if (err.response?.status !== 404) {
-                        setError("Nu am putut încărca CV-ul. Încearcă din nou.");
+                        setError("Nu am putut încărca CV-ul. Logativa.");
                     }
             }
         }
@@ -44,7 +43,6 @@ async function handleReplace(e) {
 
     try {
         const response = await updateCv(file, Number(cv[0].id));
-        console.log(response.data);
         setCv([response.data]);
     } catch (err) {
         setError(
@@ -55,7 +53,7 @@ async function handleReplace(e) {
 }
 
 
-async function handleSubmit(e){
+    async function handleSubmit(e){
          e.preventDefault();
          
          try{
@@ -67,6 +65,30 @@ async function handleSubmit(e){
                 "A apărut o problemă la conectarea cu backend-ul"
             );
         } 
+    }
+
+    async function handleDownload() {
+        try{    
+
+            const a = document.createElement('a');
+            const response = await donwloadCv(cv[0].id);
+
+            const blob = new Blob([response.data],{type:'application/pdf'});
+            
+            const url =URL.createObjectURL(blob);
+
+            a.href = url;
+            a.download = 'blob-to-download.pdf';
+            a.click();
+            URL.revokeObjectURL(url);
+
+
+        }catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "A apărut o problemă la conectarea cu backend-ul"
+            );
+        }
     }
 
     return (
@@ -118,8 +140,11 @@ async function handleSubmit(e){
                     <hr />
 
                     <div className="block-buttons">
-                        <button className="download">
-                            <Download className="down-svg" />
+                        <button className="download" 
+                                onClick={handleDownload}
+                        >
+                            <Download className="down-svg" 
+                            />
                                 Download
                         </button>
                         <button className="replace">
