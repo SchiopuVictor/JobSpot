@@ -65,23 +65,13 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(c -> c
                         .requestMatchers("/uploads/**", "/error").permitAll()
-                        .requestMatchers(HttpMethod.GET,"/api/company/{id}").permitAll()
-                        .requestMatchers(HttpMethod.GET,"/api/cv/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST,"/api/auth/logout").permitAll()
                         .requestMatchers(HttpMethod.POST,"/api/auth/refresh").permitAll()
-                        .requestMatchers(HttpMethod.DELETE,"/api/notification/{id}").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/company").permitAll()
-                        .requestMatchers(HttpMethod.PUT,"/api/cv/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/student").permitAll()
                         .requestMatchers(HttpMethod.POST,"/api/internship/filter").permitAll()
-                        .requestMatchers(HttpMethod.POST,"/api/application").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/internship/**").permitAll()
-                        .requestMatchers(HttpMethod.GET,"/api/notification/notify/**").permitAll()
-                        .requestMatchers(HttpMethod.GET,"/api/users/info/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/internship")
-                        .hasRole(Role.Company.name())
-
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",

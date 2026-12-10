@@ -37,12 +37,10 @@ public class InternshipController {
             (@Valid @RequestPart("internship") InternshipRequestDto request,
              @RequestPart(value = "image",required = false)MultipartFile file
              )
-
     {
         return ResponseEntity.ok(InternshipMapper
                 .toDto(internshipService.createInternship(request,file)));
     }
-
 
     @GetMapping("/{id}")
     public ResponseEntity<InternshipResponseDto> getInternship(@PathVariable Long id){

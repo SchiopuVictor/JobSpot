@@ -10,10 +10,20 @@ export function AuthProvider({children}){
     const [accessToken,setAccessToken] = useState(null);
     // const [error,setError] = useState("");
 
-    function logout(){
-        setAuthToken(null);
-        setAccessToken(null);   
-    }
+        
+       async function logout(){
+            try{
+                const response = await axios.post(`http://localhost:8080/api/auth/logout`,{},{ withCredentials: true });  
+                
+            }catch(err){
+                console.log(err?.response?.data?.message || "Încărcarea datelor a eșuat");
+            }finally{
+                setAccessToken(null);
+                setAuthToken(null);
+            }
+        }
+
+    
 
     useEffect (()=>{
         async function refresh() {

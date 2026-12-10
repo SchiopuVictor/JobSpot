@@ -30,6 +30,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Objects;
+
 
 @RestController
 @RequestMapping("/api/auth")
@@ -75,14 +77,18 @@ public class AuthenticationController {
 
     @PostMapping("/refresh")
     public ResponseEntity<JwtResponse> getRefreshToken(
-            @CookieValue(value = "refreshToken") String refreshToken)
+            @CookieValue(value = "refreshToken", required = false) String refreshToken)
     {
-        System.out.println("REFRESH ENDPOINT APELAT!");
+
+        if (refreshToken == null || refreshToken.isBlank()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
         Jwt jwt = jwtService.parseToken(refreshToken);
 
-        if(jwt==null || jwt.isExpired()){
-           return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-       }
+        if (jwt == null || jwt.isExpired()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
 
 
         User user = userRepository.findById(jwt.getUserIdFromToken()).orElseThrow();
@@ -91,34 +97,18 @@ public class AuthenticationController {
         return ResponseEntity.ok(new JwtResponse(accessToken));
     }
 
-    @GetMapping("/me")
-    public ResponseEntity<?> identifyUser(){
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        assert authentication != null;
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout (HttpServletResponse response)
+    {
 
-        Long userId = (Long)authentication.getPrincipal();
+        Cookie cookie = new Cookie("refreshToken",null);
+        cookie.setHttpOnly(true);
+        cookie.setPath("/api/auth/refresh");
+        cookie.setMaxAge(0);
+        cookie.setSecure(false);
 
-        User user = userRepository.findById(userId)
-                .orElse(null);
-
-        if (user == null){
-            return ResponseEntity.notFound().build();
-        }
-
-        Role userRole = user.getRole();
-
-        if(userRole.equals(Role.Student)){
-            Student student = studentRepository.findByUserId(user.getId())
-                    .orElseThrow(StudentNotFoundException::new);
-            return ResponseEntity.ok(StudentMapper.toDto(student));
-        }
-
-        Company company = companyRepository.findByUserId(user.getId())
-                .orElseThrow(CompanyNotFoundException::new);
-
-        return ResponseEntity.ok(CompanyMapper.toDto(company));
-
+        response.addCookie(cookie);
+        return ResponseEntity.noContent().build();
     }
-
 
 }
