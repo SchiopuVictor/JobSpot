@@ -1,15 +1,35 @@
 import {createContext, useContext, useEffect, useState } from "react";
 import { setAuthToken } from "../config/axiosConfig";
+import axios from "axios";
 
 const AuthContext = createContext();
 
 export function AuthProvider({children}){
+
+    const [loading,setLoading] = useState(true);
     const [accessToken,setAccessToken] = useState(null);
+    // const [error,setError] = useState("");
 
     function logout(){
         setAuthToken(null);
         setAccessToken(null);   
     }
+
+    useEffect (()=>{
+        async function refresh() {
+            try{
+                
+                const response = await axios.post(`http://localhost:8080/api/auth/refresh`,{},{ withCredentials: true });
+                setAccessToken(response.data.token);
+                
+            }catch(err){
+                console.log(err?.response?.data?.message || "Încărcarea datelor a eșuat");
+            }finally{
+                setLoading(false);
+            }
+        }
+         refresh();
+    },[]);
 
     useEffect(()=>{
         setAuthToken(accessToken);
@@ -22,11 +42,13 @@ export function AuthProvider({children}){
         }
         
         window.addEventListener("auth:logout",handelLogout);
-        window.removeEventListener("auth:logout",handelLogout);
+        return () =>{
+            window.removeEventListener("auth:logout",handelLogout);
+        }
     },[]);
 
     return (
-        <AuthContext.Provider value = {{accessToken,setAccessToken,logout}}>
+        <AuthContext.Provider value = {{accessToken,setAccessToken,logout,loading}}>
             {children}
         </AuthContext.Provider>
     );

@@ -64,9 +64,9 @@ public class AuthenticationController {
 
         Cookie cookie = new Cookie("refreshToken",refreshToken);
         cookie.setHttpOnly(true);
-        cookie.setPath("/auth/refresh");
+        cookie.setPath("/api/auth/refresh");
         cookie.setMaxAge(jwtConfig.getRefreshTokenTime());
-        cookie.setSecure(true);
+        cookie.setSecure(false);
 
         response.addCookie(cookie);
 
@@ -77,6 +77,7 @@ public class AuthenticationController {
     public ResponseEntity<JwtResponse> getRefreshToken(
             @CookieValue(value = "refreshToken") String refreshToken)
     {
+        System.out.println("REFRESH ENDPOINT APELAT!");
         Jwt jwt = jwtService.parseToken(refreshToken);
 
         if(jwt==null || jwt.isExpired()){

@@ -7,7 +7,8 @@ import HeaderComponent from '../components/HeaderComponent';
 import FooterComponent from '../components/FooterComponet';
 import AuthPage from '../pages/AuthPage';
 import CreateInternship from '../pages/CreateInternship';
-import InternshipDetails from '../pages/InternshipDetails.jsx'
+import InternshipDetails from '../pages/InternshipDetails.jsx';
+import ProtectedRoute from '../components/ProtectedRoute.jsx';
 
 function AppContent() {
     const location = useLocation();
@@ -29,10 +30,10 @@ function AppContent() {
                     <Routes>
                         <Route path='/infointernship/:id' element={<InternshipDetails />}/>
                         <Route path="/" element={<Home />} />
-                        <Route path='/addintership' element = {<CreateInternship />} />
+                        <Route path='/addintership' element = {<ProtectedRoute allowedRole="Company"><CreateInternship /> </ProtectedRoute>}/>
                         <Route path="/internship" element={<Internshipuri />} />
                         <Route path="/notificari" element={<Notificari />} />
-                        <Route path="/cv" element={<Cv />} />
+                        <Route path="/cv" element={<ProtectedRoute allowedRole="Student"><Cv /></ProtectedRoute>} />
                     </Routes>
                 )}
             </div>

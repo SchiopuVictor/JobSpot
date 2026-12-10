@@ -1,3 +1,18 @@
+:root {
+    --charcoal: #1E1E1C;
+    --sand: #D8CBB3;
+    --electric-blue: #2F6BFF;
+
+    --sand-light: #F3EEE3;
+    --sand-soft: #E9E0CF;
+    --charcoal-soft: #55524B;
+    --blue-tint: #E6EDFF;
+}
+
+#root {
+    background-color: var(--sand-light);
+}
+
 .auth-page,
 .auth-page *,
 .auth-page *::after,
@@ -14,7 +29,6 @@
     overflow: hidden;
     font-family: 'Montserrat', sans-serif;
     font-size: 12px;
-    background-color: #ecf0f3;
     color: #a0a5a8;
 }
 

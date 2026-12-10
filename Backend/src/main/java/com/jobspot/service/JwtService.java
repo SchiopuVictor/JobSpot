@@ -49,6 +49,8 @@ public class JwtService {
             Claims claims = getClaims(token);
             return new Jwt(claims, jwtConfig.getSecretKey());
         }catch (JwtException e){
+            System.out.println(e.getClass().getSimpleName());
+            System.out.println(e.getMessage());
             return null;
         }
     }
