@@ -20,7 +20,7 @@ function ProtectedRoute({children,allowedRole}){
 
     if(decodeToken?.role !== allowedRole)
     {
-        return <p>Nu ai acess...</p>
+        return <Navigate to="/notfound"/>;
     }
     return children;
 }

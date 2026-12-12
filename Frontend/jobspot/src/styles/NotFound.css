@@ -1,0 +1,78 @@
+:root {
+    --charcoal: #1E1E1C;
+    --sand: #D8CBB3;
+    --electric-blue: #2F6BFF;
+
+    --sand-light: #F3EEE3;
+    --sand-soft: #E9E0CF;
+    --charcoal-soft: #55524B;
+    --blue-tint: #E6EDFF;
+}
+
+.container-notfound{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    height: 70vh;
+    overflow: hidden;
+}
+
+.notfound{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    align-items: center;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.notfound-info{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+}
+
+.notfound h1{
+    font-size: clamp(200px, 30vw, 450px); 
+    color: rgba(197, 197, 197, 0.264);
+    font-weight: 700;
+}
+
+.notfound-info h3{
+    font-size: 45px;
+    font-weight: 700;
+    color: var(--charcoal);
+}
+
+.notfound-info h5{
+    font-size: 20px;
+    font-weight: 400;
+    color: rgb(64, 64, 64);
+}
+
+.notfound-info button {
+    border:none;
+    border-radius: 999px;
+    width: 180px;
+    background-color: var(--electric-blue);
+    color: white;
+    font-size: 17px;
+    margin-top: 25px;
+    text-align: center;
+    justify-content: center;
+    font-weight: 500;
+    align-items: center;
+    padding: 10px;
+}
+
+.arrow{
+    margin-left: 8px;
+    stroke-width: 1.5px;
+}

@@ -9,6 +9,7 @@ import AuthPage from '../pages/AuthPage';
 import CreateInternship from '../pages/CreateInternship';
 import InternshipDetails from '../pages/InternshipDetails.jsx';
 import ProtectedRoute from '../components/ProtectedRoute.jsx';
+import NotFound from "../pages/NotFound.jsx";
 
 function AppContent() {
     const location = useLocation();
@@ -22,7 +23,7 @@ function AppContent() {
         <div className={`d-flex flex-column min-vh-100 position-relative ${isHome ? "is-home" : ""}`}>
             <HeaderComponent />
 
-            <div className="flex-grow-1">
+            <div className="flex-grow-1 d-flex flex-column">
                 {isAuthPage ? 
                 (
                     <AuthPage />
@@ -33,6 +34,7 @@ function AppContent() {
                         <Route path='/addintership' element = {<ProtectedRoute allowedRole="Company"><CreateInternship /> </ProtectedRoute>}/>
                         <Route path="/internship" element={<Internshipuri />} />
                         <Route path="/notificari" element={<Notificari />} />
+                        <Route path="/notfound" element={<NotFound />}/>
                         <Route path="/cv" element={<ProtectedRoute allowedRole="Student"><Cv /></ProtectedRoute>} />
                     </Routes>
                 )}
