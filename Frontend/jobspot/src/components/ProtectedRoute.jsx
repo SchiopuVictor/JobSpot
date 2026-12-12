@@ -18,7 +18,7 @@ function ProtectedRoute({children,allowedRole}){
         }
     }
 
-    if(decodeToken?.role !== allowedRole)
+    if(allowedRole && decodeToken?.role !== allowedRole)
     {
         return <Navigate to="/notfound"/>;
     }

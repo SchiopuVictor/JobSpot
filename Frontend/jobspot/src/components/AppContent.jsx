@@ -10,6 +10,7 @@ import CreateInternship from '../pages/CreateInternship';
 import InternshipDetails from '../pages/InternshipDetails.jsx';
 import ProtectedRoute from '../components/ProtectedRoute.jsx';
 import NotFound from "../pages/NotFound.jsx";
+import UserPage from '../pages/UserPage.jsx';
 
 function AppContent() {
     const location = useLocation();
@@ -31,6 +32,7 @@ function AppContent() {
                     <Routes>
                         <Route path='/infointernship/:id' element={<InternshipDetails />}/>
                         <Route path="/" element={<Home />} />
+                        <Route path='/user-profile' element={<ProtectedRoute><UserPage/></ProtectedRoute>}/>
                         <Route path='/addintership' element = {<ProtectedRoute allowedRole="Company"><CreateInternship /> </ProtectedRoute>}/>
                         <Route path="/internship" element={<Internshipuri />} />
                         <Route path="/notificari" element={<Notificari />} />

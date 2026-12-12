@@ -1,0 +1,240 @@
+:root {
+    --charcoal: #1E1E1C;
+    --sand: #D8CBB3;
+    --electric-blue: #2F6BFF;
+
+    --sand-light: #F3EEE3;
+    --sand-soft: #E9E0CF;
+    --charcoal-soft: #55524B;
+    --blue-tint: #E6EDFF;
+}
+
+.user-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.user-upper{
+    display: flex;
+    flex-direction: row;
+    min-height: 230px;
+    border-top-right-radius: 50px;
+    border-top-left-radius: 50px;
+    background:
+        radial-gradient(ellipse 30% 90% at 98% 0%, #12e6d8, transparent),
+        radial-gradient(ellipse 30% 80% at 95% 90%, #9fe0ee, transparent),
+        radial-gradient(ellipse 30% 80% at 55% 0%, #1479b8, transparent),
+        linear-gradient(115deg, transparent 55%, #e66aa8 67%, transparent 78%),
+        radial-gradient(ellipse 22% 90% at 20% 55%, #f3d67a, transparent),
+        radial-gradient(ellipse 35% 80% at 50% 90%, #ff7a1a, transparent),
+        #fbaa2c;
+}
+
+.user-down{
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+}
+
+.user-info{
+    display: flex;
+    flex-direction: row;
+}
+
+.more-info{
+    display: flex;
+    flex-direction: row;
+
+}
+
+.local-img{
+    display: flex;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 50%;
+    border: 5px solid rgb(255, 255, 255) ;
+    width: 150px;
+    justify-content: left;
+    align-items: center;
+    height: 150px;
+}
+
+.left-info{
+    display: flex;
+    width: 50%;
+    text-align: left;
+    padding-left: 30px;
+    flex-direction: column;
+    margin-top: -80px;
+}
+
+.left-info h2{
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.left-info h4{
+    font-size: 18px;
+    font-weight: 500;
+    color: grey;
+}
+
+.user-buttons{
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    margin-top: 10px;
+    justify-content: left;
+    align-items: center;
+}
+
+.edit-btn{
+    width: 150px;
+    padding: 10px;
+    background-color: var(--charcoal);
+    border: none;
+    color: white;
+    border-radius: 999px;
+}
+
+.settings-btn{
+    width: 150px;
+    padding: 10px;
+    background-color: white;
+    border: 2px solid var(--charcoal);
+    color: var(--charcoal);
+    border-radius: 999px;
+}
+
+.right-info{
+    display: flex;
+    width: 50%;
+    margin-top: 40px;
+    text-align: right;
+    gap: 45px;
+    justify-content: right;
+    padding-right: 30px;
+    flex-direction: column;
+}
+
+.right-info-top{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.right-info-top h3{
+    font-size: 20px;
+    color: gray;
+    font-weight: 500;
+} 
+
+.briefcase{
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+}
+
+.right-info-bottom{
+    display: flex;
+    flex-direction: column; 
+}
+
+.right-info-bottom h3{
+    font-size: 20px;
+    color: gray;
+    font-weight: 500;
+}
+
+.skill{
+    width: 30px;
+    height: 30px;
+    justify-items: center;
+    align-items: center;
+    margin-left: 10px;
+}
+
+.user-role{
+    display: flex;
+    background-color: rgba(223, 223, 223, 0.685);
+    border-radius: 30px;
+    padding: 7px;
+    color: var(--charcoal);
+    align-items: flex-end;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.user-skills{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.user-skill{
+    background-color: var(--sand-light);
+    padding: 6px;
+    color: var(--charcoal);
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    justify-self: flex-start;
+}
+
+.more-info{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+}
+
+.user-cards{
+    display: flex;
+    width: 31%;
+    flex-direction: row;
+    background-color: var(--sand-light);
+    border-radius: 18px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.card-text h2{
+    color: var(--charcoal);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.card-text h3{
+    font-size: 15px;
+    font-weight: 500;
+    color: gray;
+}
+
+
+.card-text{
+    display: flex;
+    flex-direction: column;
+    width: 65%;
+}
+
+
+.clard-arrow{
+    display: flex;
+    align-items: center;
+    width: 20%;
+    justify-content: flex-end;
+}
+
+.arrow{
+    width: 40px;
+    height: 40px;
+    color: var(--charcoal);
+}

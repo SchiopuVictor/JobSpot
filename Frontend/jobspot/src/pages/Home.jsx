@@ -60,7 +60,7 @@ function Home() {
                             <Link to="/internship" className="btn btn-arch rounded-pill px-4 py-2">
                                 Explore Internships
                             </Link>
-                            <Link to="/cv" className="btn btn-light rounded-pill px-4 py-2 shadow-sm">
+                            <Link to="/user-profile" className="btn btn-light rounded-pill px-4 py-2 shadow-sm">
                                 Profile Setup
                             </Link>
                         </div>

@@ -1,6 +1,5 @@
 package com.jobspot.config;
 
-import com.jobspot.entity.Role;
 import com.jobspot.filter.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
