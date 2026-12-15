@@ -46,7 +46,7 @@ function InternshipDetails(){
                 console.log(response.data);
                 console.log(response.data.imgUrl);
 
-                const studentResponse = await getStudentInfo(decodeToken?.sub);
+                    const studentResponse = await getStudentInfo(decodeToken?.sub);
                 const userResponse = await getUserInfoByStudent(decodeToken?.sub);
 
 

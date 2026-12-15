@@ -16,6 +16,7 @@ function CreateInternship() {
         location: "",
         type: "",
         duration: "",
+        paymentStatus:"",
         working_schedule: "",
         salary: "",
         applicationDeadline: "",
@@ -119,6 +120,16 @@ function CreateInternship() {
                                 <option value="Active">Active</option>
                                 <option value="Closed">Closed</option>
                                 <option value="Expired">Expired</option>
+                            </select>
+                        </div>
+
+                        <div className="ci-field">
+                            <label htmlFor="paymentStatus">Payment status</label>
+                            <select id="paymentStatus" name="paymentStatus" value={formData.paymentStatus} onChange={handleChange}>
+                                <option value="">Select payment</option>
+                                <option value="Paid">Paid</option>
+                                <option value="Negotiable">Negotiable</option>
+                                <option value="Unpaid">Unpaid</option>
                             </select>
                         </div>
 
