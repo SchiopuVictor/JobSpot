@@ -5,7 +5,7 @@ import { jwtDecode } from 'jwt-decode';
 import { useMemo } from 'react';
 function HeaderComponent() {
     
-    const {accessToken,logout} = useAuth(); 
+    const {accessToken,logout,loading} = useAuth(); 
     const navigate = useNavigate();
 
     const decodeToken = useMemo(
@@ -53,7 +53,7 @@ function HeaderComponent() {
                             }
                         </ul>
                     </div>
-                    {   
+                    {   loading ? null :
                         accessToken === null?
                         <div className="log-regis">
                             <NavLink to="/login" className="log-btn">
