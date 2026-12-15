@@ -38,7 +38,6 @@ public class Application {
     @JoinColumn(name = "cv_id")
     private Cv cv;
 
-
     @Column(name = "applied_at")
     private LocalDate appliedAt;
 

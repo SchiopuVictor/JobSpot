@@ -156,17 +156,6 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>org.flywaydb</groupId>
-                <artifactId>flyway-maven-plugin</artifactId>
-                <version>11.14.1</version>
-                <configuration>
-                    <url>jdbc:mysql://localhost:3306/jobspot?createIfNotExist=true</url>
-                    <user>root</user>
-                    <password>admin123</password>
-                    <cleanDisabled>false</cleanDisabled>
-                </configuration>
-            </plugin>
-            <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>

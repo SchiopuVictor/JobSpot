@@ -1,0 +1,1 @@
+ALTER TABLE application MODIFY applied_at DATE NOT NULL;
