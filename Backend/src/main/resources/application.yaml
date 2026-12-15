@@ -15,3 +15,5 @@ spring:
     secret: ${JWT_SECRET}
     refreshTokenTime: ${JWT_REFRESH_TIME}
     accessTokenTime: ${JWT_ACCESS_TIME}
+  server:
+    port: ${PORT:8080}
