@@ -96,7 +96,7 @@ public class SecurityConfig {
         cors.addAllowedHeader("*");
         cors.setAllowedMethods(List.of("POST","GET","PUT","DELETE"));
         cors.setAllowCredentials(true);
-        cors.setAllowedOrigins(List.of("http://localhost:5173"));
+        cors.setAllowedOrigins(List.of("http://localhost:5173","https://jobspot-flax.vercel.app/"));
 
         UrlBasedCorsConfigurationSource urlSource = new UrlBasedCorsConfigurationSource();
         urlSource.registerCorsConfiguration("/**",cors);

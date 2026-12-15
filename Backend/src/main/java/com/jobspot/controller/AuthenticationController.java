@@ -22,6 +22,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -64,13 +65,16 @@ public class AuthenticationController {
         String accessToken = jwtService.generateAccessToken(user).toString();
         String refreshToken = jwtService.generateRefreshToken(user).toString();
 
-        Cookie cookie = new Cookie("refreshToken",refreshToken);
-        cookie.setHttpOnly(true);
-        cookie.setPath("/api/auth/refresh");
-        cookie.setMaxAge(jwtConfig.getRefreshTokenTime());
-        cookie.setSecure(false);
+        ResponseCookie cookie = ResponseCookie.from("refreshToken", refreshToken)
+                .httpOnly(true)
+                .secure(true)
+                .sameSite("None")
+                .partitioned(true)
+                .path("/api/auth/refresh")
+                .maxAge(jwtConfig.getRefreshTokenTime())
+                .build();
 
-        response.addCookie(cookie);
+        response.addHeader("Set-Cookie", cookie.toString());
 
         return ResponseEntity.ok(new JwtResponse(accessToken));
     }
@@ -101,13 +105,16 @@ public class AuthenticationController {
     public ResponseEntity<Void> logout (HttpServletResponse response)
     {
 
-        Cookie cookie = new Cookie("refreshToken",null);
-        cookie.setHttpOnly(true);
-        cookie.setPath("/api/auth/refresh");
-        cookie.setMaxAge(0);
-        cookie.setSecure(false);
+        ResponseCookie cookie = ResponseCookie.from("refreshToken", "")
+                .httpOnly(true)
+                .secure(true)
+                .sameSite("None")
+                .partitioned(true)
+                .path("/api/auth/refresh")
+                .maxAge(0)
+                .build();
 
-        response.addCookie(cookie);
+        response.addHeader("Set-Cookie", cookie.toString());
         return ResponseEntity.noContent().build();
     }
 

@@ -1,7 +1,7 @@
 import axios from "axios";
 import api from "./axiosConfig";
 
-const url = "http://localhost:8080/api";
+const url = "https://jobspot-kxo2.onrender.com/api";
 
 export function postStudent (data){
     return(axios.post(`${url}/student`,data));

@@ -13,7 +13,7 @@ export function AuthProvider({children}){
         
        async function logout(){
             try{
-                const response = await axios.post(`http://localhost:8080/api/auth/logout`,{},{ withCredentials: true });  
+                const response = await axios.post(`https://jobspot-kxo2.onrender.com/api/auth/logout`,{},{ withCredentials: true });  
                 
             }catch(err){
                 console.log(err?.response?.data?.message || "Încărcarea datelor a eșuat");
@@ -29,7 +29,7 @@ export function AuthProvider({children}){
         async function refresh() {
             try{
                 
-                const response = await axios.post(`http://localhost:8080/api/auth/refresh`,{},{ withCredentials: true });
+                const response = await axios.post(`https://jobspot-kxo2.onrender.com/api/auth/refresh`,{},{ withCredentials: true });
                 setAccessToken(response.data.token);
                 
             }catch(err){
