@@ -15,20 +15,17 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class InternshipService {
     private final InternshipRepository internshipRepository;
     private final CompanyRepository companyRepository;
+    private final CloudinaryService cloudinaryService;
 
     public List<Internship> internshipsFilter(InternshipsFilerDto filters){
        List<Internship> filteredInternships =  internshipRepository.findAll().stream()
@@ -93,28 +90,12 @@ public class InternshipService {
         internship.setCreatedAt(LocalDate.now());
         internship.setCompany(company);
 
-        try{
-
-            if( file != null && !file.isEmpty()) {
-
-                Path uploadPath = Paths.get("uploads/internships");
-
-                Files.createDirectories(uploadPath);
-
-                String extensions = Objects.requireNonNull(file.getOriginalFilename())
-                        .substring(file.getOriginalFilename().lastIndexOf("."));
-
-                String fileName = UUID.randomUUID() + extensions;
-
-                Path filePath = uploadPath.resolve(fileName);
-
-                Files.copy(file.getInputStream(), filePath);
-
-                String imgUrl = "/uploads/internships/" + fileName;
-
+        try {
+            if (file != null && !file.isEmpty()) {
+                String imgUrl = cloudinaryService.uploadImage(file);
                 internship.setImageUrl(imgUrl);
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             throw new RuntimeException("Error image upload", e);
         }
 
