@@ -43,6 +43,8 @@ function InternshipDetails(){
             try{
                 const response = await getIntershipById(Number(id));
                 setInternships(response.data);
+                console.log(response.data);
+                console.log(response.data.imgUrl);
 
                 const studentResponse = await getStudentInfo(decodeToken?.sub);
                 const userResponse = await getUserInfoByStudent(decodeToken?.sub);
@@ -121,7 +123,7 @@ function InternshipDetails(){
                             <img  
                                 src={
                                     internship?.imgUrl
-                                        ? `http://localhost:8080${internship.imgUrl}`
+                                        ? `https://jobspot-kxo2.onrender.com${internship.imgUrl}`
                                         : "/default-logo.png"
                                 }
                                 alt={internship?.companyName || "Company"}
@@ -368,7 +370,7 @@ function InternshipDetails(){
                     <div className='company-info'>
                         <img src={
                                 internship?.imgUrl
-                                    ? `http://localhost:8080${internship.imgUrl}`
+                                    ? `https://jobspot-kxo2.onrender.com${internship.imgUrl}`
                                     : "/default-logo.png"
                                 }
                                 alt={internship?.companyName || "Company"}

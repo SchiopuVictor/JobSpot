@@ -402,7 +402,7 @@ function Internshipuri() {
                                             <img
                                                 className="int-card-logo"
                                                 src={intern.imgUrl
-                                                    ? `http://localhost:8080${intern.imgUrl}`
+                                                    ? `https://jobspot-kxo2.onrender.com${intern.imgUrl}`
                                                     : "/default-logo.png"}
                                                 alt={intern.companyName}
                                             />
