@@ -28,7 +28,6 @@ export function AuthProvider({children}){
     useEffect (()=>{
         async function refresh() {
             try{
-                
                 const response = await axios.post(`https://jobspot-kxo2.onrender.com/api/auth/refresh`,{},{ withCredentials: true });
                 setAccessToken(response.data.token);
                 

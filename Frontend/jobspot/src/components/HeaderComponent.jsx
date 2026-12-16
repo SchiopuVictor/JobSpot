@@ -12,7 +12,6 @@ function HeaderComponent() {
         ()=>(accessToken ?jwtDecode(accessToken): null),
         [accessToken]
     );
-
     return (
         <div>
             <header className="header">
@@ -53,7 +52,11 @@ function HeaderComponent() {
                             }
                         </ul>
                     </div>
-                    {   loading ? null :
+                    {   loading === true ?
+                        <div className = "log-regis">
+                        
+                        </div>
+                        :
                         accessToken === null?
                         <div className="log-regis">
                             <NavLink to="/login" className="log-btn">
@@ -64,7 +67,7 @@ function HeaderComponent() {
                             </NavLink>
                         </div>
                         :
-                        <div>
+                        <div className = "log-regis">
                             <button className="log-out"
                                 onClick={()=>{
                                     logout()

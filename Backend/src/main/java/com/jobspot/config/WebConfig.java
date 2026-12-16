@@ -14,8 +14,6 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         Path uploadDir = Paths.get("uploads").toAbsolutePath();
-        System.out.println("Upload directory: " + uploadDir);
-        System.out.println("Directory exists: " + Files.exists(uploadDir));
         registry.addResourceHandler("/uploads/**")
                 .addResourceLocations("file:" + uploadDir + "/");
     }

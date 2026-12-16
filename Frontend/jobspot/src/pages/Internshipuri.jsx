@@ -402,9 +402,8 @@ function Internshipuri() {
                                             <img
                                                 className="int-card-logo"
                                                 src={intern.imgUrl
-                                                    ? `https://jobspot-kxo2.onrender.com${intern.imgUrl}`
+                                                    ? `${intern.imgUrl}`
                                                     : "/default-logo.png"}
-                                                alt={intern.companyName}
                                             />
                                         </div>
                                     </div>
