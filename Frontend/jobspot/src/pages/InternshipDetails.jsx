@@ -12,6 +12,7 @@ import {CircleDollarSign,Bookmark} from "lucide-react";
 import {useSavedInternships} from "../context/SaveContext.jsx"; 
 
 function InternshipDetails(){
+    
     const { savedInternship, handleSaved } = useSavedInternships();
     const { accessToken } = useAuth();
     const {id} = useParams();

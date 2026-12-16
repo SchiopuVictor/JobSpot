@@ -238,3 +238,27 @@
     height: 40px;
     color: var(--charcoal);
 }
+
+.edit-overlay{
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    background: rgba(30, 30, 28, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    overflow-y: auto;
+    animation: apply-fade 0.2s ease;
+}
+
+.edit-modal{
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+}
+
+.labeled{
+    display: flex;
+    flex-direction: row;
+}

@@ -1,8 +1,37 @@
 import "../styles/UserPage.css";
 import {Briefcase,Star,CircleArrowRight} from "lucide-react";
 import picture from '../assets/picture.jpg';
+import { useEffect, useMemo, useState } from "react";
+import {getStudentInfo} from "../config/studentConfig.jsx";
+import { jwtDecode } from "jwt-decode";
+import { useAuth } from "../context/AuthContext";
+
 
 function UserPage (){
+
+    const [showEditProfile,setShowEditProfile] = useState(false);
+    const [student,setStudent] = useState([]);
+    const { accessToken } = useAuth();
+    // const [error,setError] =useState("");
+
+    const decodeToken = useMemo(
+        ()=>(accessToken ? jwtDecode(accessToken): null),
+        [accessToken]);
+
+    useEffect(()=>{
+        async function featchStudentInto() {
+            try{
+                const response = await getStudentInfo(decodeToken?.sub);
+                setStudent(response.data);
+            }catch(err){
+                console.log(err?.response?.data?.message || "Încărcarea datelor a eșuat");
+
+            }
+        }
+        featchStudentInto();
+
+    },[decodeToken]);
+
     return (
         <div className="user-container">
             <div className="user-upper">
@@ -14,14 +43,35 @@ function UserPage (){
                         <div className="user-picture">
                             <img src={picture} alt="picture" className="local-img" />
                         </div>
-                        <h2>Emma Smith</h2>
-                        <h4>Softwere Engineer</h4>
-                        <h4>Los Angeles, California</h4>
+                        <h2>{student.firstName+" "+student.lastName}</h2>
+                        <h4>{student.university+", "+student.faculty}</h4>
+                        <h4>{student.city}</h4>
                         <div className="user-buttons">
-                            <button className="edit-btn">
+                            <button className="edit-btn"
+                                onClick={()=>setShowEditProfile(true)}
+                            >
                                 Edit Profile
                             </button>
-
+                            {showEditProfile &&(
+                                <div className="edit-overlay" onClick={()=>setShowEditProfile(false)} >
+                                    <div className="edit-modal"
+                                        role="dialog"
+                                        aria-modal= "true"
+                                        aria-labelledby="edit-title"
+                                        onClick={(e)=>e.stopPropagation}
+                                        >
+                                            <div className="labeled">
+                                                <label>Profile picture</label>
+                                                <button className="close-edit"
+                                                    aria-label="Close"
+                                                    onClick={()=>{setShowEditProfile(false)}}
+                                                >
+                                                    X
+                                                </button>
+                                            </div>
+                                    </div>
+                                </div>
+                            )}
                             <button className="settings-btn">
                                 Settings
                             </button>
@@ -34,7 +84,7 @@ function UserPage (){
                                 <Briefcase className="briefcase"/>
                             </h3>
                             <label className="user-role">
-                                Softwere Engineer
+                                {student.studentStatus}
                             </label>
                         </div>
                         <div className="right-info-bottom">

@@ -53,6 +53,7 @@ public class StudentService {
         student.setDescription(request.getDescription());
         student.setFaculty(request.getFaculty());
         student.setPhone(request.getPhone());
+        student.setStudentStatus(request.getStudentStatus());
         student.setUniversity(request.getUniversity());
         student.setStudyYear(request.getStudyYear());
         student.setUser(user);

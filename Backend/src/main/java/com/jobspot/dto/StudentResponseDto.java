@@ -1,5 +1,6 @@
 package com.jobspot.dto;
 
+import com.jobspot.entity.StudentStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -19,5 +20,6 @@ public class StudentResponseDto {
     private Integer studyYear;
     private String city;
     private String description;
+    private StudentStatus studentStatus;
 
 }

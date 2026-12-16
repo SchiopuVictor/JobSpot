@@ -17,6 +17,7 @@ function Register() {
         phone:"",
         university:"",
         faculty:"",
+        studentStatus:"",
         studyYear:"",
         city:"",
         description:""
@@ -134,6 +135,18 @@ function Register() {
                             value={studentFormData.faculty}
                             onChange={(e)=>setStudentFormData({...studentFormData, faculty: e.target.value})}    
                         />
+                        <select className="auth-form__input" 
+                            type="text" 
+                            placeholder="Student Status" 
+                            value={studentFormData.studentStatus}
+                            onChange={(e)=>setStudentFormData({...studentFormData, studentStatus: e.target.value})}    
+                        >
+                            <option value="">Select student status</option>
+                            <option value="Studying">Studying</option>
+                            <option value="Graduated">Graduated</option>
+                            <option value="On_hold">On Hold</option>
+                            <option value="Dropped_out">Dropped Out</option>
+                        </select>
 
                         <input className="auth-form__input" 
                             type="number" 

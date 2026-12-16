@@ -46,4 +46,8 @@ public class Student {
     @Column(name = "description")
     private String description;
 
+    @Enumerated(value = EnumType.STRING)
+    @Column(name = "student_status")
+    private StudentStatus studentStatus;
+
 }
