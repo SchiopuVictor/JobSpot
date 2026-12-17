@@ -13,6 +13,8 @@ function UserPage (){
     const [student,setStudent] = useState([]);
     const { accessToken } = useAuth();
     // const [error,setError] =useState("");
+    const items = ["General", "Setting"];
+    const [active, setActive] = useState("General");
 
     const decodeToken = useMemo(
         ()=>(accessToken ? jwtDecode(accessToken): null),
@@ -53,22 +55,70 @@ function UserPage (){
                                 Edit Profile
                             </button>
                             {showEditProfile &&(
-                                <div className="edit-overlay" onClick={()=>setShowEditProfile(false)} >
-                                    <div className="edit-modal"
-                                        role="dialog"
-                                        aria-modal= "true"
-                                        aria-labelledby="edit-title"
-                                        onClick={(e)=>e.stopPropagation}
-                                        >
-                                            <div className="labeled">
-                                                <label>Profile picture</label>
-                                                <button className="close-edit"
-                                                    aria-label="Close"
-                                                    onClick={()=>{setShowEditProfile(false)}}
-                                                >
-                                                    X
-                                                </button>
+                                <div className="edit-overlay" 
+                                     onClick={() => setShowEditProfile(false)}
+                                >
+                                    <div className="edit-modal" onClick={(e) => e.stopPropagation()}>
+                                        <aside className="sidebar">
+                                            {items.map((name) => (
+                                            <button
+                                                key={name}
+                                                className={active === name ? "item active" : "item"}
+                                                onClick={() => setActive(name)}
+                                            >
+                                                {name}
+                                            </button>
+                                            ))}
+                                        </aside>
+                                        <main className="edit-main">
+                                            <label className="profile-label">
+                                                Profile
+                                            </label>
+                                            <hr className="line"/>
+                                            <div className="student-info">
+                                                <div className="stundet-img">
+                                                    <img src="" alt="" />
+                                                </div>
+                                                <div className="student-name">
+                                                    <label>Your name</label>
+                                                    <br />
+                                                    <input type="text" className="input-edit"/>
+                                                    <input type="text" className="input-edit"/>
+                                                </div>
                                             </div>
+                                            <label className="profile-label">
+                                                Acount
+                                            </label>
+                                            <hr className="line"/>
+                                            <label className="profile-label">
+                                                Phone
+                                            </label>
+                                            <input type="phone" className="input-edit"/>
+                                            <label className="profile-label">
+                                                Location
+                                            </label>
+                                            <input type="text" className="input-edit"/>
+                                            <label className="profile-label">
+                                                University
+                                            </label>
+                                            <input type="text" className="input-edit"/>
+                                            <label className="profile-label">
+                                                Faculty
+                                            </label>
+                                            <input type="text" className="input-edit"/>
+                                            <label className="profile-label">
+                                                Study year
+                                            </label>
+                                            <input type="text" className="input-edit"/>
+                                            <label className="profile-label">
+                                                Student staus
+                                            </label>
+                                            <input type="text" className="input-edit"/>
+                                            <label className="profile-label">
+                                                Description
+                                            </label>
+                                            <input type="text" className="input-edit"/>
+                                        </main>
                                     </div>
                                 </div>
                             )}

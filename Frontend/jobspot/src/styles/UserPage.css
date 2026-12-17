@@ -241,9 +241,12 @@
 
 .edit-overlay{
     position: fixed;
+    min-height: 100vh;
     inset: 0;
     z-index: 2000;
     display: flex;
+    align-items: center;
+    justify-content: center;
     background: rgba(30, 30, 28, 0.6);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
@@ -254,11 +257,39 @@
 .edit-modal{
     position: relative;
     width: 100%;
-    max-width: 540px;
+    max-width: 800px;
+    height: 500px;       
+    border-radius: 20px;
+    overflow: hidden; 
     margin: auto;
+    display: flex;
+
 }
 
 .labeled{
     display: flex;
     flex-direction: row;
+}
+
+.sidebar{
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    width: 220px;
+    border-right: 0.5px solid grey;
+    flex-shrink: 0;
+    background-color: white;
+}
+
+.edit-main{
+    display: flex;
+    flex-direction: column;
+    flex: 1; 
+    background-color: white;
+}
+
+.item.active{
+    border-radius: 999px;
+    border: none;
+    background-color: #e66aa8;
 }
