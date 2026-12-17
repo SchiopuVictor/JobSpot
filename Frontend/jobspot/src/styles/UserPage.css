@@ -245,7 +245,7 @@
     inset: 0;
     z-index: 2000;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     background: rgba(30, 30, 28, 0.6);
     backdrop-filter: blur(4px);
@@ -258,22 +258,18 @@
     position: relative;
     width: 100%;
     max-width: 800px;
-    height: 500px;       
+    align-items: stretch;
     border-radius: 20px;
     overflow: hidden; 
-    margin: auto;
+    margin: 40px auto;
     display: flex;
-
+    background-color: white;
 }
 
-.labeled{
-    display: flex;
-    flex-direction: row;
-}
 
 .sidebar{
     display: flex;
-    align-items: start;
+    align-items: stretch;
     flex-direction: column;
     width: 220px;
     border-right: 0.5px solid grey;
@@ -286,10 +282,161 @@
     flex-direction: column;
     flex: 1; 
     background-color: white;
+    padding-bottom: 30px;
 }
 
 .item.active{
     border-radius: 999px;
     border: none;
     background-color: #e66aa8;
+}
+
+.profile-label{
+    display: flex;
+    color: var(--charcoal);
+    padding-left: 30px;
+    font-weight: 600;
+    margin-top: 30px;
+    margin-bottom: 5px;
+}
+
+.line{
+    display: flex;
+    width: 518px;
+    margin: 5px auto;
+}
+
+.student-info{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.stundet-img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 25%;
+    margin-top: 10px;
+}
+
+.student-name{
+    display: flex;
+    gap: 8px;
+    justify-content: left;
+    flex-direction: column;
+}
+
+.input-name{
+    gap: 10px;
+    display: flex;
+    flex-direction: row;
+}
+
+.name-std{
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--charcoal-soft);
+}
+
+.name-edit{
+    width: 197px;
+    height: 45px;
+    border: 1px solid var(--charcoal-soft);
+    background-color: var(--sand-light);
+    border-radius: 8px;
+    
+    color: var(--charcoal);
+    font-size: 15px;
+    outline: none;
+}
+
+.name-edit::placeholder{
+    color: rgba(0, 0, 0, 0.622);
+    font-size: 15px;
+}
+
+.profile-labeled{
+    display: flex;
+    color: var(--charcoal-soft);
+    padding-left: 30px;
+    font-weight: 600;
+    margin-top: 30px;
+    margin-bottom: 5px;
+}
+
+.profile-picture{
+    width: 78px;
+    height: 78px;
+    display: block;
+    background-color: white;
+    border-radius: 50%;
+    background-repeat: no-repeat;
+    object-fit: cover;
+}
+
+.acount-cont{
+    display: flex;
+    flex-direction: column;
+}
+
+.acount-cont{
+   display: flex;
+   flex-direction: column;
+}
+
+.form-grid{
+    display: grid;
+    flex-direction: column;
+    grid-template-columns: repeat(2,1fr);
+    margin-top: -5px;
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+    margin-top: -15px;
+}
+
+.input-edit{
+    margin-left: 30px;
+    width: 218px;
+    height: 45px;
+    border: 1px solid var(--charcoal-soft);
+    background-color: var(--sand-light);
+    border-radius: 8px;
+    color: var(--charcoal);
+    text-indent: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+.input-edit::placeholder{
+    color: rgba(0, 0, 0, 0.622);
+    font-size: 15px;
+    text-indent: 100px;
+}
+
+.form-group-full{
+    grid-column: 1 / -1;  
+}
+
+.input-textarea{
+    margin-left: 30px;
+    min-height: 70px;
+    width: 518px;
+    resize: vertical;
+    border: 1px solid var(--charcoal-soft);
+    background-color: var(--sand-light);
+    border-radius: 8px;
+    color: var(--charcoal);
+    text-indent: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+.input-textarea::placeholder{
+    color: rgba(0, 0, 0, 0.622);
+    font-size: 15px;
 }

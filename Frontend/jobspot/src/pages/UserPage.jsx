@@ -56,8 +56,7 @@ function UserPage (){
                             </button>
                             {showEditProfile &&(
                                 <div className="edit-overlay" 
-                                     onClick={() => setShowEditProfile(false)}
-                                >
+                                     onClick={() => setShowEditProfile(false)}>
                                     <div className="edit-modal" onClick={(e) => e.stopPropagation()}>
                                         <aside className="sidebar">
                                             {items.map((name) => (
@@ -77,47 +76,95 @@ function UserPage (){
                                             <hr className="line"/>
                                             <div className="student-info">
                                                 <div className="stundet-img">
-                                                    <img src="" alt="" />
+                                                    <img src={picture} alt="name" className="profile-picture" />
                                                 </div>
                                                 <div className="student-name">
-                                                    <label>Your name</label>
-                                                    <br />
-                                                    <input type="text" className="input-edit"/>
-                                                    <input type="text" className="input-edit"/>
+                                                    <label className="name-std">Your name</label>
+                                                    <div className="input-name">
+                                                        <input type="text" className="name-edit" placeholder="First name"/>
+                                                        <input type="text" className="name-edit" placeholder="Last name"/>
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <label className="profile-label">
-                                                Acount
-                                            </label>
-                                            <hr className="line"/>
-                                            <label className="profile-label">
-                                                Phone
-                                            </label>
-                                            <input type="phone" className="input-edit"/>
-                                            <label className="profile-label">
-                                                Location
-                                            </label>
-                                            <input type="text" className="input-edit"/>
-                                            <label className="profile-label">
-                                                University
-                                            </label>
-                                            <input type="text" className="input-edit"/>
-                                            <label className="profile-label">
-                                                Faculty
-                                            </label>
-                                            <input type="text" className="input-edit"/>
-                                            <label className="profile-label">
-                                                Study year
-                                            </label>
-                                            <input type="text" className="input-edit"/>
-                                            <label className="profile-label">
-                                                Student staus
-                                            </label>
-                                            <input type="text" className="input-edit"/>
-                                            <label className="profile-label">
-                                                Description
-                                            </label>
-                                            <input type="text" className="input-edit"/>
+                                            <div className="acount-cont">
+                                                <label className="profile-label">
+                                                    Acount
+                                                </label>
+                                                <hr className="line"/>
+
+                                                <div className="form-grid">
+                                                    <div className="form-group">
+                                                        <label className="profile-labeled">
+                                                            Phone
+                                                        </label>
+                                                        <input type="phone" 
+                                                               className="input-edit"
+                                                               placeholder="Phone"
+                                                        />
+                                                    </div>
+
+                                                    <div className="form-group">
+                                                        <label className="profile-labeled">
+                                                            Location
+                                                        </label>
+                                                        <input type="text" 
+                                                               className="input-edit"
+                                                               placeholder="Location"
+                                                        />
+                                                    </div>
+                                                    
+                                                    <div className="form-group">
+                                                        <label className="profile-labeled">
+                                                            University
+                                                        </label>
+                                                        <input type="text" 
+                                                               className="input-edit"
+                                                               placeholder="University"
+                                                        />
+                                                    </div>
+                                                    
+                                                    <div className="form-group">
+                                                        <label className="profile-labeled">
+                                                            Faculty
+                                                        </label>
+                                                        <input type="text" 
+                                                               className="input-edit"
+                                                               placeholder="Fculty"
+                                                        />
+                                                    </div>
+                                                    
+                                                    <div className="form-group">
+                                                        <label className="profile-labeled">
+                                                            Study year
+                                                        </label>
+                                                        <input type="text"
+                                                               className="input-edit"
+                                                                placeholder="Sudy year"
+                                                        />
+                                                    </div>
+                                                    
+                                                    <div className="form-group">
+                                                        <label className="profile-labeled">
+                                                            Student staus
+                                                        </label>
+                                                        <input type="text" 
+                                                               className="input-edit"
+                                                               placeholder="Student staus"
+                                                        />
+                                                    </div>
+                                                    
+                                                    <div className="form-group form-group-full">
+                                                        <label className="profile-labeled">
+                                                            Description
+                                                        </label>
+                                                        <textarea 
+                                                            className="input-textarea"
+                                                            placeholder="Description"
+                                                        />
+                                                            
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </main>
                                     </div>
                                 </div>
