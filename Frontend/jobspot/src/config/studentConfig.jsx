@@ -27,4 +27,6 @@ export function getUserInfoByStudent(studentId){
     return (api.get(`users/info/${studentId}`));
 }
 
-
+export function updateStudent(data,studentId){
+    return (api.put(`/student/${studentId}`,data))
+}

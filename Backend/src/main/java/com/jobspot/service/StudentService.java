@@ -41,7 +41,7 @@ public class StudentService {
     @Transactional
     public Student updateStudent(StudentRequestDto request, Long id){
 
-        Student student = studentRepository.findById(id)
+        Student student = studentRepository.findByUserId(id)
                 .orElseThrow(StudentNotFoundException::new);
 
         User user = userRepository.findById(student.getUser().getId())
