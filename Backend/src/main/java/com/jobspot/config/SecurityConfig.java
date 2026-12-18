@@ -70,7 +70,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
                         .requestMatchers(HttpMethod.GET,"/api/internship/{id}").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/company").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/student").permitAll()
                         .requestMatchers(HttpMethod.POST,"/api/internship/filter").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
                         .requestMatchers(
