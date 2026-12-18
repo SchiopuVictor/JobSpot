@@ -10,21 +10,31 @@ import com.jobspot.repository.StudentRepository;
 import com.jobspot.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
 public class StudentService {
     private final StudentRepository studentRepository;
     private final UserRepository userRepository;
+    private final CloudinaryService cloudinaryService;
 
     @Transactional
     public Student createStudent(StudentRequestDto request){
-        User user = userRepository.findById(request
-                .getUser_id()).orElseThrow(StudentNotFoundException::new);
+
+        Object principal = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        assert principal != null;
+        Long userId = Long.valueOf(principal.toString());
+
+        User user = userRepository.findById(userId).orElseThrow(UserNotFoundExceptions::new);
 
         Student student = StudentMapper.toEntity(request);
-
         student.setUser(user);
         return  studentRepository.save(student);
     }
@@ -39,13 +49,20 @@ public class StudentService {
     }
 
     @Transactional
-    public Student updateStudent(StudentRequestDto request, Long id){
+    public Student updateStudent(StudentRequestDto request,
+                                MultipartFile file){
 
-        Student student = studentRepository.findByUserId(id)
+        Object principals = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        assert principals != null;
+
+        Long userId = Long.parseLong(principals.toString());
+
+        Student student = studentRepository.findByUserId(userId)
                 .orElseThrow(StudentNotFoundException::new);
-
-        User user = userRepository.findById(student.getUser().getId())
-                .orElseThrow(UserNotFoundExceptions::new);
 
         student.setFirstName(request.getFirstName());
         student.setLastName(request.getLastName());
@@ -56,7 +73,17 @@ public class StudentService {
         student.setStudentStatus(request.getStudentStatus());
         student.setUniversity(request.getUniversity());
         student.setStudyYear(request.getStudyYear());
-        student.setUser(user);
+
+        try{
+
+            if(file != null && !file.isEmpty()){
+                String imgUrl = cloudinaryService.uploadImage(file);
+                student.setStudentPhoto(imgUrl);
+            }
+
+        }catch (Exception e){
+            throw new RuntimeException("Error image upload", e);
+        }
 
         return studentRepository.save(student);
     }

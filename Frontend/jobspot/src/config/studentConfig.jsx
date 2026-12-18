@@ -27,6 +27,19 @@ export function getUserInfoByStudent(studentId){
     return (api.get(`users/info/${studentId}`));
 }
 
-export function updateStudent(data,studentId){
-    return (api.put(`/student/${studentId}`,data))
+export async function updateStudent(formData){
+    const {imgUrl,...studentData} = formData;
+
+    const data = new FormData();
+
+    data.append(
+        "student",
+        new Blob([JSON.stringify(studentData)],{ type: "application/json" })
+    );
+
+    if(imgUrl){
+        data.append("image",imgUrl);
+    }
+    
+    return (api.put(`/student`,data))
 }

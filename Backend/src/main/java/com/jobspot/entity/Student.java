@@ -50,4 +50,7 @@ public class Student {
     @Column(name = "student_status")
     private StudentStatus studentStatus;
 
+    @Column(name = "student_photo")
+    private String studentPhoto;
+
 }

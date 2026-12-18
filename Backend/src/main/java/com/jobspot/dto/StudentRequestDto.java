@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @Builder
 @Data
 public class StudentRequestDto {
-    private Long user_id;
     private String firstName;
     private String lastName;
     private String phone;
@@ -21,4 +20,5 @@ public class StudentRequestDto {
     private String city;
     private String description;
     private StudentStatus studentStatus;
+    private String studentPhoto;
 }

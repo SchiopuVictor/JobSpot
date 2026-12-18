@@ -12,25 +12,29 @@ import {
 } from "lucide-react";
 import picture from "../assets/picture.jpg";
 import { useEffect, useMemo, useState } from "react";
-import { getStudentInfo,updateStudent } from "../config/studentConfig.jsx";
+import { getStudentInfo, updateStudent } from "../config/studentConfig.jsx";
 import { jwtDecode } from "jwt-decode";
 import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 function UserPage() {
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [student, setStudent] = useState([]);
-  const { accessToken } = useAuth();
-  const [studentForm,setStuedntForm] = useState({
-    user_id:"",
-    firstName:"",
-    lastName:"",
-    phone:"",
-    university:"",
-    faculty:"",
-    studentStatus:"",
-    studyYear:"",
-    city:"",
-    description:""
+  const { accessToken, logout } = useAuth();
+  const navigate = useNavigate();
+  const [showPopup, setShowPopup] = useState(false);
+  // const [isProfilePhoto,setIsProfilePhoto] = useState(false);
+  // const [isStudent,setIsStudent] = useState(false);
+  const [studentForm, setStuedntForm] = useState({
+    firstName: "",
+    lastName: "",
+    phone: "",
+    university: "",
+    faculty: "",
+    studentStatus: "",
+    studyYear: "",
+    city: "",
+    description: "",
   });
   // const [error,setError] =useState("");
   const items = ["General", "Advence"];
@@ -57,13 +61,12 @@ function UserPage() {
 
   async function updateStudents(e) {
     e.preventDefault();
-    try{
-        const response = await updateStudent({...studentForm,  user_id: decodeToken?.sub},decodeToken?.sub);
-        setStudent(response.data);
-    }catch(err){
-        console.log(
-          err?.response?.data?.message || "Încărcarea datelor a eșuat",
-        );
+    try {
+      const response = await updateStudent(studentForm);
+      setStudent(response.data);
+      setShowEditProfile(false);
+    } catch (err) {
+      console.log(err?.response?.data?.message || "Încărcarea datelor a eșuat");
     }
   }
 
@@ -137,7 +140,14 @@ function UserPage() {
                       </div>
                       <div className="sign-out">
                         <LogOut className="sign-out-svg" />
-                        <button>Sign Out</button>
+                        <button
+                          onClick={() => {
+                            logout();
+                            navigate("/login");
+                          }}
+                        >
+                          Sign Out
+                        </button>
                       </div>
                     </aside>
                     {active == "General" ? (
@@ -160,14 +170,24 @@ function UserPage() {
                                 className="name-edit"
                                 placeholder="First name"
                                 value={studentForm.firstName}
-                                onChange={(e)=>setStuedntForm({...studentForm, firstName: e.target.value})}
+                                onChange={(e) =>
+                                  setStuedntForm({
+                                    ...studentForm,
+                                    firstName: e.target.value,
+                                  })
+                                }
                               />
                               <input
                                 type="text"
                                 className="name-edit"
                                 placeholder="Last name"
                                 value={studentForm.lastName}
-                                onChange={(e)=>setStuedntForm({...studentForm, lastName: e.target.value})}
+                                onChange={(e) =>
+                                  setStuedntForm({
+                                    ...studentForm,
+                                    lastName: e.target.value,
+                                  })
+                                }
                               />
                             </div>
                           </div>
@@ -184,7 +204,12 @@ function UserPage() {
                                 className="input-edit"
                                 placeholder="Phone"
                                 value={studentForm.phone}
-                                onChange={(e)=>setStuedntForm({...studentForm, phone: e.target.value})}
+                                onChange={(e) =>
+                                  setStuedntForm({
+                                    ...studentForm,
+                                    phone: e.target.value,
+                                  })
+                                }
                               />
                             </div>
 
@@ -197,7 +222,12 @@ function UserPage() {
                                 className="input-edit"
                                 placeholder="Location"
                                 value={studentForm.city}
-                                onChange={(e)=>setStuedntForm({...studentForm, city: e.target.value})}
+                                onChange={(e) =>
+                                  setStuedntForm({
+                                    ...studentForm,
+                                    city: e.target.value,
+                                  })
+                                }
                               />
                             </div>
 
@@ -210,7 +240,12 @@ function UserPage() {
                                 className="input-edit"
                                 placeholder="University"
                                 value={studentForm.university}
-                                onChange={(e)=>setStuedntForm({...studentForm, university: e.target.value})}
+                                onChange={(e) =>
+                                  setStuedntForm({
+                                    ...studentForm,
+                                    university: e.target.value,
+                                  })
+                                }
                               />
                             </div>
 
@@ -221,7 +256,12 @@ function UserPage() {
                                 className="input-edit"
                                 placeholder="Fculty"
                                 value={studentForm.faculty}
-                                onChange={(e)=>setStuedntForm({...studentForm,faculty:e.target.value})}
+                                onChange={(e) =>
+                                  setStuedntForm({
+                                    ...studentForm,
+                                    faculty: e.target.value,
+                                  })
+                                }
                               />
                             </div>
 
@@ -231,10 +271,27 @@ function UserPage() {
                               </label>
                               <input
                                 type="number"
+                                min="0"
+                                max="5"
+                                step="1"
                                 className="input-edit"
                                 placeholder="Sudy year"
                                 value={studentForm.studyYear}
-                                onChange={(e)=>setStuedntForm({...studentForm,studyYear: e.target.value})}
+                                onChange={(e) => {
+                                  const value = e.target.value;
+
+                                  if (
+                                    value === "" ||
+                                    (Number(value) > 0 &&
+                                      Number(value) <= 5 &&
+                                      Number.isInteger(Number(value)))
+                                  ) {
+                                    setStuedntForm({
+                                      ...studentForm,
+                                      studyYear: e.target.value,
+                                    });
+                                  }
+                                }}
                               />
                             </div>
 
@@ -242,18 +299,24 @@ function UserPage() {
                               <label className="profile-labeled">
                                 Student staus
                               </label>
-                              <select className="input-edit" 
-                                    type="text" 
-                                    placeholder="Student Status" 
-                                    value={studentForm.studentStatus}
-                                    onChange={(e)=>setStuedntForm({...studentForm,studentStatus:e.target.value})}
-                                >
-                                    <option value="">Select student status</option>
-                                    <option value="Studying">Studying</option>
-                                    <option value="Graduated">Graduated</option>
-                                    <option value="On_hold">On Hold</option>
-                                    <option value="Dropped_out">Dropped Out</option>
-                                </select>
+                              <select
+                                className="select-edit"
+                                type="text"
+                                placeholder="Student Status"
+                                value={studentForm.studentStatus}
+                                onChange={(e) =>
+                                  setStuedntForm({
+                                    ...studentForm,
+                                    studentStatus: e.target.value,
+                                  })
+                                }
+                              >
+                                <option value="">Select student status</option>
+                                <option value="Studying">Studying</option>
+                                <option value="Graduated">Graduated</option>
+                                <option value="On_hold">On Hold</option>
+                                <option value="Dropped_out">Dropped Out</option>
+                              </select>
                             </div>
 
                             <div className="form-group form-group-full">
@@ -264,15 +327,48 @@ function UserPage() {
                                 className="input-textarea"
                                 placeholder="Description"
                                 value={studentForm.description}
-                                onChange={(e)=>setStuedntForm({...studentForm,description:e.target.value})}
+                                onChange={(e) =>
+                                  setStuedntForm({
+                                    ...studentForm,
+                                    description: e.target.value,
+                                  })
+                                }
                               />
                             </div>
                           </div>
-                          <div className="save-info">
+                          <div className="save-information">
                             <UserCheck className="save-info-svg" />
-                            <button onClick={(e)=>updateStudents(e)}>
-                                Save
+                            <button
+                              className="inofrmation-save"
+                              onClick={() => setShowPopup(true)}
+                            >
+                              Save
                             </button>
+                            {showPopup && (
+                              <div className="popup-overlay">
+                                <div className="popup">
+                                  <h3>Save Changes?</h3>
+                                  <div className="popup-button">
+                                    <button
+                                      className="cancel-btn"
+                                      onClick={() => setShowPopup(false)}
+                                    >
+                                      Cancel
+                                    </button>
+                                    <button
+                                      className="confirme-btn"
+                                      onClick={(e) => {
+                                        updateStudents(e);
+                                        setShowPopup(false);
+                                        setShowEditProfile(false);
+                                      }}
+                                    >
+                                      Confirm
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
                           </div>
                         </div>
                       </main>
@@ -296,7 +392,7 @@ function UserPage() {
                               <LockKeyhole className="locker" />
 
                               <input
-                                type="text"
+                                type="password"
                                 className="password-edit"
                                 placeholder="Enter your current password"
                               />
@@ -311,7 +407,7 @@ function UserPage() {
                             <div className="input-password">
                               <LockKeyhole className="locker" />
                               <input
-                                type="text"
+                                type="password"
                                 className="password-edit"
                                 placeholder="Enter your new password"
                               />
@@ -325,7 +421,7 @@ function UserPage() {
                             <div className="input-password">
                               <LockKeyhole className="locker" />
                               <input
-                                type="text"
+                                type="password"
                                 className="password-edit"
                                 placeholder="Enter your confirm new password"
                               />

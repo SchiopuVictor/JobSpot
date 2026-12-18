@@ -7,8 +7,10 @@ import com.jobspot.service.StudentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RequiredArgsConstructor
 @RestController
@@ -26,11 +28,12 @@ public class StudentController {
         return ResponseEntity.ok(StudentMapper.toDto(studentService.createStudent(request)));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<StudentResponseDto> updateStudent(
-            @Valid @RequestBody StudentRequestDto request,
-            @PathVariable Long id){
-        return ResponseEntity.ok(StudentMapper.toDto(studentService.updateStudent(request, id)));
+            @Valid @RequestPart("student") StudentRequestDto request,
+            @RequestPart(value = "image",required = false) MultipartFile file)
+    {
+        return ResponseEntity.ok(StudentMapper.toDto(studentService.updateStudent(request,file)));
     }
 
     @DeleteMapping("/{id}")

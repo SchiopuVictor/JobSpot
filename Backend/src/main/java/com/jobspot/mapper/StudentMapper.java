@@ -10,6 +10,7 @@ public class StudentMapper {
         return StudentResponseDto.builder()
                 .user_id(student.getUser().getId())
                 .phone(student.getPhone())
+                .studentPhoto(student.getStudentPhoto())
                 .firstName(student.getFirstName())
                 .lastName(student.getLastName())
                 .city(student.getCity())
@@ -24,6 +25,7 @@ public class StudentMapper {
     public static Student toEntity(StudentRequestDto request){
         return Student.builder()
                 .phone(request.getPhone())
+                .studentPhoto(request.getStudentPhoto())
                 .firstName(request.getFirstName())
                 .lastName(request.getLastName())
                 .studentStatus(request.getStudentStatus())

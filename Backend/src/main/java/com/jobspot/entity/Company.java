@@ -46,6 +46,9 @@ public class Company {
     @Column(name = "industry")
     private String industry;
 
+    @Column(name = "company_photo")
+    private String companyPhoto;
+
     @OneToMany(mappedBy = "company")
     private Set<Internship> internships = new LinkedHashSet<>();
 

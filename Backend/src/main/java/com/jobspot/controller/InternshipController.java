@@ -35,7 +35,7 @@ public class InternshipController {
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<InternshipResponseDto> createInternship
             (@Valid @RequestPart("internship") InternshipRequestDto request,
-             @RequestPart(value = "image",required = false)MultipartFile file
+             @RequestPart(value = "image",required = false) MultipartFile file
              )
     {
         return ResponseEntity.ok(InternshipMapper
