@@ -4,12 +4,12 @@ import api from "./axiosConfig";
 const url = "https://jobspot-kxo2.onrender.com/api";
 
 export function postStudent (data){
-    return(axios.post(`${url}/auth/register/student`,data));
+    return(axios.post(`${url}/student/register`,data));
 }
 
 
 export function postCompany(data){
-    return(axios.post(`${url}/auth/register/company`,data));
+    return(axios.post(`${url}/company/register`,data));
 }
 
 export function getCompanyInformation(id){

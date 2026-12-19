@@ -30,7 +30,7 @@ public class CompanyController {
         return ResponseEntity.ok(CompanyMapper.toDto(companyService.updateCompany(request,id)));
     }
 
-    @PostMapping("/company")
+    @PostMapping("/register")
     public ResponseEntity<Void> registerCompany (@RequestBody RegisterCompanyDto register){
         companyService.registerCompany(register);
         return ResponseEntity.status(HttpStatus.CREATED).build();

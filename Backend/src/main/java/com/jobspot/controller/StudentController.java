@@ -24,7 +24,7 @@ public class StudentController {
         return ResponseEntity.ok(StudentMapper.toDto(studentService.getStudent(id)));
     }
 
-    @PostMapping("/student")
+    @PostMapping("/register")
     public ResponseEntity<Void> registerStudent (@RequestBody RegisterStudentDto register){
         studentService.registerStudent(register);
         return ResponseEntity.status(HttpStatus.CREATED).build();
