@@ -1,5 +1,5 @@
 import { useState } from "react";
-import {postStudent,registerUser,postCompany} from "../config/studentConfig";
+import {postStudent,postCompany} from "../config/studentConfig";
 import { useNavigate } from "react-router-dom";
 
 function Register() {
@@ -11,7 +11,6 @@ function Register() {
     
     //student
     const [studentFormData, setStudentFormData] = useState({
-        user_id:"",
         firstName:"",
         lastName:"",
         phone:"",
@@ -25,7 +24,6 @@ function Register() {
 
     //company
     const [companyFormData,setCompanyFormData] = useState({
-        user:"",
         companyName:"",
         description:"",
         website:"",
@@ -38,25 +36,12 @@ function Register() {
    async function handleSubmit(e){
             e.preventDefault();
             try{
-                const response = await registerUser({
-                    email,
-                    password,
-                    role
-                });
-                
-                const userId = response.data.id;
 
                 if( role === "Student"){
-                    await postStudent({
-                        ...studentFormData,
-                        user_id: userId
-                    });
+                    await postStudent({email,password, ...studentFormData});
                     navigation("/login");
                 }else if (role === "Company"){
-                    await postCompany({
-                        ...companyFormData,
-                        user: userId
-                    });
+                    await postCompany({email,password,...companyFormData});
                     navigation("/login");
                 }
 
