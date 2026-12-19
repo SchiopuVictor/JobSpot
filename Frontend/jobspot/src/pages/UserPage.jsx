@@ -12,9 +12,9 @@ import {
   Camera
 } from "lucide-react";
 import user_picture from "../assets/user_picture.png";
-import use_curent_picture from "../assets/picture.jpg";
+
 import { useEffect, useMemo, useState,useRef } from "react";
-import { getStudentInfo, updateStudent } from "../config/studentConfig.jsx";
+import { getStudentInfo, updateStudent,updateStudentPhoto } from "../config/studentConfig.jsx";
 import { jwtDecode } from "jwt-decode";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -26,7 +26,6 @@ function UserPage() {
 
   const [showPopup, setShowPopup] = useState(false);
   const [previewPhoto,setPreviewPhoto] = useState("");
-  const [selectedFile,setSelectedFile] = useState(null);
 
   const [studentForm, setStuedntForm] = useState({
     firstName: "",
@@ -40,7 +39,6 @@ function UserPage() {
     description: "",
   });
   const [studentInfo,setStudentInfo] = useState([]); 
-  // const [error,setError] =useState("");
   const items = ["General", "Advence"];
   const [active, setActive] = useState("General");
 
@@ -76,16 +74,32 @@ function UserPage() {
     }
   }
 
-  function handlePhotoChange(e){
+  async function handlePhotoChange(e){
     const file = e.target.files[0];
+    const input = e.target;
 
     if(!file){
       return;
     }
 
-    setPreviewPhoto(URL.createObjectURL(file));
-    setSelectedFile(file);
-    e.target.value = "";
+      const url = setPreviewPhoto(URL.createObjectURL(file));
+      try{
+        const response = await updateStudentPhoto(file);
+        setStudentInfo(response.data);
+        setPreviewPhoto("");
+      }catch(err){
+          setPreviewPhoto("")
+          console.log(err?.response?.data?.message || "Încărcarea datelor a eșuat");
+      }finally{
+          input.value = "";
+          URL.revokeObjectURL(url)
+      }
+  }
+
+  function openEditModal(parameter){
+    setStuedntForm(studentInfo);
+    setShowEditProfile(true);
+    setActive(parameter);
   }
 
   return (
@@ -96,7 +110,7 @@ function UserPage() {
           <div className="left-info">
             <div className="user-picture">
               <img 
-                  src={selectedFile != null ? previewPhoto :  user_picture} 
+                  src={previewPhoto || studentInfo.studentPhoto || user_picture} 
                   alt="user_picture" 
                   className="local-img" />
 
@@ -107,9 +121,7 @@ function UserPage() {
             <div className="user-buttons">
               <button
                 className="edit-btn"
-                onClick={() => {setShowEditProfile(true)
-                                setActive("General");
-                }}
+                onClick={() => openEditModal("General")}
               >
                 Edit Profile
               </button>
@@ -125,7 +137,7 @@ function UserPage() {
                     <aside className="sidebar">
                       <div className="student-profile">
                         <img
-                          src={selectedFile != null ? previewPhoto :  user_picture}
+                          src={previewPhoto || studentInfo.studentPhoto || user_picture}
                           alt="picture"
                           className="small-logo"
                         />
@@ -181,7 +193,7 @@ function UserPage() {
                         <div className="student-info">
                           <div className="stundet-img">
                             <img
-                                src={selectedFile != null ? previewPhoto :  user_picture}
+                                src={previewPhoto || studentInfo.studentPhoto || user_picture}
                                 alt="user_picture"
                                 className="profile-picture"
                               />
@@ -474,10 +486,9 @@ function UserPage() {
                 </div>
               )}
               <button className="settings-btn"
-                onClick={()=>{
-                  setShowEditProfile(true);
-                  setActive("Advence");
-                }}
+                onClick={()=>
+                  openEditModal("Advence")
+                }
               >Settings</button>
             </div>
           </div>

@@ -25,18 +25,13 @@ export function getUserInfoByStudent(studentId){
 }
 
 export async function updateStudent(formData){
-    const {imgUrl,...studentData} = formData;
-
-    const data = new FormData();
-
-    data.append(
-        "student",
-        new Blob([JSON.stringify(studentData)],{ type: "application/json" })
-    );
-
-    if(imgUrl){
-        data.append("image",imgUrl);
-    }
     
-    return (api.put(`/student`,data))
+    return (api.put(`/student`,formData))
+}
+
+
+export function updateStudentPhoto(photo){
+       const formData = new FormData();
+        formData.append("image", photo);
+    return (api.put(`/student/photo`,formData));
 }
