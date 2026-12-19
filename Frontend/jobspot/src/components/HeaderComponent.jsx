@@ -3,6 +3,8 @@ import {useAuth} from '../context/AuthContext';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
 import { useMemo } from 'react';
+import {CircleUserRound} from "lucide-react";
+
 function HeaderComponent() {
     
     const {accessToken,logout,loading} = useAuth(); 
@@ -68,6 +70,9 @@ function HeaderComponent() {
                         </div>
                         :
                         <div className = "log-regis">
+                            <CircleUserRound className='user-enter' 
+                                onClick={()=>navigate("/user-profile")}
+                            />
                             <button className="log-out"
                                 onClick={()=>{
                                     logout()
@@ -76,7 +81,7 @@ function HeaderComponent() {
                             >
                                 Log out
                             </button>
-
+                            
                         </div>
                     }
                 </nav>

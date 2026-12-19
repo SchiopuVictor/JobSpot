@@ -13,8 +13,7 @@ export function AuthProvider({children}){
         
        async function logout(){
             try{
-                const response = await axios.post(`https://jobspot-kxo2.onrender.com/api/auth/logout`,{},{ withCredentials: true });  
-                
+                 await axios.post(`https://jobspot-kxo2.onrender.com/api/auth/logout`,{},{ withCredentials: true });  
             }catch(err){
                 console.log(err?.response?.data?.message || "Încărcarea datelor a eșuat");
             }finally{

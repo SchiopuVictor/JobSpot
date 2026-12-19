@@ -14,7 +14,7 @@ import {
 import user_picture from "../assets/user_picture.png";
 
 import { useEffect, useMemo, useState,useRef } from "react";
-import { getStudentInfo, updateStudent,updateStudentPhoto } from "../config/studentConfig.jsx";
+import { getStudentInfo, updateStudent,updateStudentPhoto,resetPassword } from "../config/studentConfig.jsx";
 import { jwtDecode } from "jwt-decode";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -26,6 +26,16 @@ function UserPage() {
 
   const [showPopup, setShowPopup] = useState(false);
   const [previewPhoto,setPreviewPhoto] = useState("");
+  const [showCurentPassword,setShowCurentPassword] = useState(false);
+  const [showNewPassword,setShowNewPassword] = useState(false);
+  const [showConfirmedPassword,setShowConfirmedPassword] = useState(false);
+ 
+ 
+  const [changePassword,setChangePassword] = useState({
+    currentPassword:"",
+    newPassword:"",
+    repeatNewPassword:""
+  });
 
   const [studentForm, setStuedntForm] = useState({
     firstName: "",
@@ -62,6 +72,17 @@ function UserPage() {
     }
     featchStudentInto();
   }, [decodeToken]);
+
+  async function resetUserPassword() {
+    try{
+       await resetPassword(changePassword);
+       setShowEditProfile(false);
+    }catch(err){
+       console.log(
+          err?.response?.data?.message || "Încărcarea datelor a eșuat",
+        );
+    }
+  }
 
   async function updateStudents(e) {
     e.preventDefault();
@@ -436,15 +457,20 @@ function UserPage() {
                             </label>
 
                             <div className="input-password">
-                              <LockKeyhole className="locker" />
-
-                              <input
-                                type="password"
-                                className="password-edit"
-                                placeholder="Enter your current password"
+                              <LockKeyhole className="locker"
                               />
 
-                              <EyeOff className="eye" />
+                              <input
+                                type={showCurentPassword ? "text":"password"}
+                                className="password-edit"
+                                placeholder="Enter your current password"
+                                value={changePassword.currentPassword}
+                                onChange={(e)=>setChangePassword({...changePassword,currentPassword:e.target.value})}
+                              />
+
+                              <EyeOff className="eye"
+                                       onClick={()=>setShowCurentPassword(!showCurentPassword)}
+                              />
                             </div>
 
                             <label className="profile-labeled">
@@ -454,11 +480,14 @@ function UserPage() {
                             <div className="input-password">
                               <LockKeyhole className="locker" />
                               <input
-                                type="password"
+                                type={showNewPassword ? "text":"password"}
                                 className="password-edit"
                                 placeholder="Enter your new password"
+                                value={changePassword.newPassword}
+                                onChange={(e)=>setChangePassword({...changePassword,newPassword:e.target.value})}
                               />
-                              <EyeOff className="eye" />
+                              <EyeOff className="eye"
+                                onClick={()=>setShowNewPassword(!showNewPassword)} />
                             </div>
 
                             <label className="profile-labeled">
@@ -468,15 +497,21 @@ function UserPage() {
                             <div className="input-password">
                               <LockKeyhole className="locker" />
                               <input
-                                type="password"
-                                className="password-edit"
+                                type={showConfirmedPassword ? "text":"password"}
+                                className="password-edit" 
                                 placeholder="Enter your confirm new password"
+                                value={changePassword.repeatNewPassword}
+                                onChange={(e)=>setChangePassword({...changePassword,repeatNewPassword:e.target.value})}
                               />
-                              <EyeOff className="eye" />
+                              <EyeOff className="eye"
+                                onClick={()=>setShowConfirmedPassword(!showConfirmedPassword)}
+                              />
                             </div>
 
                             <div className="send-password">
-                              <button>Current Password</button>
+                              <button
+                                onClick={()=>resetUserPassword()}
+                              >Change Password</button>
                             </div>
                           </div>
                         </div>

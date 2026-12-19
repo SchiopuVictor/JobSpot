@@ -35,3 +35,7 @@ export function updateStudentPhoto(photo){
         formData.append("image", photo);
     return (api.put(`/student/photo`,formData));
 }
+
+export function resetPassword(data){
+    return (api.post(`/auth/reset-password`,data))
+}

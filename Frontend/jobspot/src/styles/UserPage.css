@@ -638,7 +638,10 @@ button.active {
     color: var(--charcoal-soft);
     width: 25px;
     height: 25px;
+    cursor: pointer;
 }
+
+
 
 .settings-main{
     display: flex;
