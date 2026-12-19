@@ -23,11 +23,6 @@ public class StudentController {
         return ResponseEntity.ok(StudentMapper.toDto(studentService.getStudent(id)));
     }
 
-    @PostMapping
-    public ResponseEntity<StudentResponseDto> createStudent(@Valid @RequestBody StudentRequestDto request){
-        return ResponseEntity.ok(StudentMapper.toDto(studentService.createStudent(request)));
-    }
-
     @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<StudentResponseDto> updateStudent(
             @Valid @RequestPart("student") StudentRequestDto request,

@@ -13,14 +13,4 @@ public class UserMapper {
                 .createdAt(request.getCreatedAt())
                 .build();
     }
-
-    public static User toEntity(UserRequestDto request){
-        return User.builder()
-                .email(request.getEmail())
-                .role(request.getRole())
-                .password(request.getPassword())
-                .build();
-
-    }
-
 }

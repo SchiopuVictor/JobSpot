@@ -25,7 +25,6 @@ public class StudentMapper {
     public static Student toEntity(StudentRequestDto request){
         return Student.builder()
                 .phone(request.getPhone())
-                .studentPhoto(request.getStudentPhoto())
                 .firstName(request.getFirstName())
                 .lastName(request.getLastName())
                 .studentStatus(request.getStudentStatus())

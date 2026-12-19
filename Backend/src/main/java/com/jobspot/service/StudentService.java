@@ -22,37 +22,13 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class StudentService {
     private final StudentRepository studentRepository;
-    private final UserRepository userRepository;
     private final CloudinaryService cloudinaryService;
 
-    @Transactional
-    public Student createStudent(StudentRequestDto request){
-
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-
-        if (auth == null || !auth.isAuthenticated() || auth instanceof AnonymousAuthenticationToken) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
-        }
-
-        Object principal = auth.getPrincipal();
-        assert principal != null;
-        Long userId = Long.valueOf(principal.toString());
-
-        User user = userRepository.findById(userId).orElseThrow(UserNotFoundExceptions::new);
-
-        Student student = StudentMapper.toEntity(request);
-        student.setUser(user);
-        return  studentRepository.save(student);
+    public Student getStudent(long userId){
+        return studentRepository.findByUserId(userId)
+                .orElseThrow(StudentNotFoundException::new);
     }
 
-    public Student getStudent(Long id){
-        User userId = userRepository.findById(id)
-                .orElseThrow(StudentNotFoundException::new);
-
-        return studentRepository.findByUserId(userId.getId())
-                .orElseThrow(StudentNotFoundException::new);
-
-    }
 
     @Transactional
     public Student updateStudent(StudentRequestDto request,

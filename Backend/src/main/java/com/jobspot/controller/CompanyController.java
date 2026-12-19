@@ -16,14 +16,6 @@ import org.springframework.web.bind.annotation.*;
 public class CompanyController {
     private final CompanyService companyService;
 
-    @PostMapping
-    public ResponseEntity<CompanyResponseDto> createCompany(
-            @Valid @RequestBody CompanyRequestDto request)
-    {
-        return ResponseEntity.ok(CompanyMapper
-                .toDto(companyService.createCompany(request)));
-    }
-
     @GetMapping("/{id}")
     public ResponseEntity<CompanyResponseDto> getCompany(@PathVariable Long id){
         return ResponseEntity.ok(CompanyMapper.toDto(companyService.getCompany(id)));

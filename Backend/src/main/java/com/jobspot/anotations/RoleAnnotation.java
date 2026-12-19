@@ -8,7 +8,6 @@ import java.util.List;
 
 public class RoleAnnotation implements ConstraintValidator<ValidateRole, Role> {
     public static final List<Role> ROLES= List.of(
-            Role.Admin,
             Role.Company,
             Role.Student
     );

@@ -20,5 +20,4 @@ public class StudentRequestDto {
     private String city;
     private String description;
     private StudentStatus studentStatus;
-    private String studentPhoto;
 }

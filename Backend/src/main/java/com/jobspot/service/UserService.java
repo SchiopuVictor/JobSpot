@@ -23,19 +23,9 @@ public class UserService {
                 .orElseThrow(()->new RuntimeException("User not found!!"));
     }
 
-    @Transactional
-    public User createUser(UserRequestDto request){
-        User user = UserMapper.toEntity(request);
-        user.setCreatedAt(LocalDate.now());
-        user.setActive(true);
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        return userRepository.save(user);
-    }
-
     public User getUser(Long id){
         return userRepository.findById(id)
                 .orElseThrow(UserNotFoundExceptions::new);
-
     }
 
     @Transactional
@@ -45,7 +35,6 @@ public class UserService {
         user.setEmail(request.getEmail());
         user.setCreatedAt(LocalDate.now());
         user.setActive(true);
-        user.setRole(request.getRole());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         return userRepository.save(user);

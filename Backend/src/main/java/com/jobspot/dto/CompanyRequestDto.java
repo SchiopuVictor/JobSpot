@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @Builder
 @Data
 public class CompanyRequestDto {
-    private Long user;
     private String companyName;
     private String description;
     private String website;

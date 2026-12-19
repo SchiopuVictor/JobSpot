@@ -23,11 +23,7 @@ public class UserController {
                .toDto(userService.findUserByStudentId(studentId)));
     }
 
-    @PostMapping
-    public ResponseEntity<UserResponseDto> createUser(@Valid @RequestBody UserRequestDto request){
-        return ResponseEntity.ok(UserMapper.toDto(userService.createUser(request)));
 
-    }
     @GetMapping("/{id}")
     public ResponseEntity<UserResponseDto> getUser(@PathVariable Long id){
         return ResponseEntity.ok(UserMapper.toDto(userService.getUser(id)));

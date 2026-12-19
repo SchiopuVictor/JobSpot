@@ -18,21 +18,8 @@ public class CompanyService {
     private final CompanyRepository companyRepository;
     private final UserRepository userRepository;
 
-    @Transactional
-    public Company createCompany(CompanyRequestDto request){
-
-        User user =userRepository.findById(request.getUser())
-                .orElseThrow(UserNotFoundExceptions::new);
-
-        Company company = CompanyMapper.toEntity(request);
-        company.setUser(user);
-
-        return companyRepository.save(company);
-    }
-
     public Company getCompany(Long id){
-
-        return companyRepository.findById(id)
+        return companyRepository.findByUserId(id)
                 .orElseThrow(CompanyNotFoundException::new);
     }
 

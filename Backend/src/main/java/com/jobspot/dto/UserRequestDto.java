@@ -20,6 +20,5 @@ public class UserRequestDto {
     @Email(message = "this bust be an email!!")
     private String email;
     @ValidateRole(message = "this field must be completed!!")
-    private Role role;
     private String password;
 }
