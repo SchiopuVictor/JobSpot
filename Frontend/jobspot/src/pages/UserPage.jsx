@@ -9,9 +9,11 @@ import {
   Settings,
   Settings2,
   UserCheck,
+  Camera
 } from "lucide-react";
-import picture from "../assets/picture.jpg";
-import { useEffect, useMemo, useState } from "react";
+import user_picture from "../assets/user_picture.png";
+import use_curent_picture from "../assets/picture.jpg";
+import { useEffect, useMemo, useState,useRef } from "react";
 import { getStudentInfo, updateStudent } from "../config/studentConfig.jsx";
 import { jwtDecode } from "jwt-decode";
 import { useAuth } from "../context/AuthContext";
@@ -19,12 +21,13 @@ import { useNavigate } from "react-router-dom";
 
 function UserPage() {
   const [showEditProfile, setShowEditProfile] = useState(false);
-  const [student, setStudent] = useState([]);
   const { accessToken, logout } = useAuth();
   const navigate = useNavigate();
+
   const [showPopup, setShowPopup] = useState(false);
-  // const [isProfilePhoto,setIsProfilePhoto] = useState(false);
-  // const [isStudent,setIsStudent] = useState(false);
+  const [previewPhoto,setPreviewPhoto] = useState("");
+  const [selectedFile,setSelectedFile] = useState(null);
+
   const [studentForm, setStuedntForm] = useState({
     firstName: "",
     lastName: "",
@@ -36,9 +39,12 @@ function UserPage() {
     city: "",
     description: "",
   });
+  const [studentInfo,setStudentInfo] = useState([]); 
   // const [error,setError] =useState("");
   const items = ["General", "Advence"];
   const [active, setActive] = useState("General");
+
+  const fileInputRef = useRef(null);
 
   const decodeToken = useMemo(
     () => (accessToken ? jwtDecode(accessToken) : null),
@@ -49,7 +55,7 @@ function UserPage() {
     async function featchStudentInto() {
       try {
         const response = await getStudentInfo(decodeToken?.sub);
-        setStudent(response.data);
+        setStudentInfo(response.data);
       } catch (err) {
         console.log(
           err?.response?.data?.message || "Încărcarea datelor a eșuat",
@@ -63,11 +69,23 @@ function UserPage() {
     e.preventDefault();
     try {
       const response = await updateStudent(studentForm);
-      setStudent(response.data);
+      setStudentInfo(response.data);
       setShowEditProfile(false);
     } catch (err) {
       console.log(err?.response?.data?.message || "Încărcarea datelor a eșuat");
     }
+  }
+
+  function handlePhotoChange(e){
+    const file = e.target.files[0];
+
+    if(!file){
+      return;
+    }
+
+    setPreviewPhoto(URL.createObjectURL(file));
+    setSelectedFile(file);
+    e.target.value = "";
   }
 
   return (
@@ -77,15 +95,21 @@ function UserPage() {
         <div className="user-info">
           <div className="left-info">
             <div className="user-picture">
-              <img src={picture} alt="picture" className="local-img" />
+              <img 
+                  src={selectedFile != null ? previewPhoto :  user_picture} 
+                  alt="user_picture" 
+                  className="local-img" />
+
             </div>
-            <h2>{student.firstName + " " + student.lastName}</h2>
-            <h4>{student.university + ", " + student.faculty}</h4>
-            <h4>{student.city}</h4>
+            <h2>{studentInfo.firstName + " " + studentInfo.lastName}</h2>
+            <h4>{studentInfo.university + ", " + studentInfo.faculty}</h4>
+            <h4>{studentInfo.city}</h4>
             <div className="user-buttons">
               <button
                 className="edit-btn"
-                onClick={() => setShowEditProfile(true)}
+                onClick={() => {setShowEditProfile(true)
+                                setActive("General");
+                }}
               >
                 Edit Profile
               </button>
@@ -101,11 +125,11 @@ function UserPage() {
                     <aside className="sidebar">
                       <div className="student-profile">
                         <img
-                          src={picture}
+                          src={selectedFile != null ? previewPhoto :  user_picture}
                           alt="picture"
                           className="small-logo"
                         />
-                        <h2>{student.firstName + " " + student.lastName}</h2>
+                        <h2>{studentInfo.firstName + " " + studentInfo.lastName}</h2>
                       </div>
                       <div className="nav-buttons">
                         {items.map((name) => {
@@ -157,10 +181,21 @@ function UserPage() {
                         <div className="student-info">
                           <div className="stundet-img">
                             <img
-                              src={picture}
-                              alt="name"
-                              className="profile-picture"
-                            />
+                                src={selectedFile != null ? previewPhoto :  user_picture}
+                                alt="user_picture"
+                                className="profile-picture"
+                              />
+                              <input type="file" 
+                                     accept="image/*"
+                                    style={{ display: "none" }}
+                                  ref={fileInputRef}
+                                  onChange={handlePhotoChange}
+                              />
+                            <div className="photo-overlay"
+                              onClick={()=>fileInputRef.current.click()}
+                            >
+                              <Camera size={16} color="#000000" strokeWidth={0.5} />
+                            </div>
                           </div>
                           <div className="student-name">
                             <label className="name-std">Your name</label>
@@ -438,7 +473,12 @@ function UserPage() {
                   </div>
                 </div>
               )}
-              <button className="settings-btn">Settings</button>
+              <button className="settings-btn"
+                onClick={()=>{
+                  setShowEditProfile(true);
+                  setActive("Advence");
+                }}
+              >Settings</button>
             </div>
           </div>
           <div className="right-info">
@@ -447,7 +487,7 @@ function UserPage() {
                 Current role
                 <Briefcase className="briefcase" />
               </h3>
-              <label className="user-role">{student.studentStatus}</label>
+              <label className="user-role">{studentInfo.studentStatus}</label>
             </div>
             <div className="right-info-bottom">
               <h3>

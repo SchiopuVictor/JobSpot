@@ -30,12 +30,19 @@ public class StudentController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<StudentResponseDto> updateStudent(
-            @Valid @RequestPart("student") StudentRequestDto request,
-            @RequestPart(value = "image",required = false) MultipartFile file)
+    @PutMapping(value = "/photo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<StudentResponseDto> putImage(
+            @RequestPart("image") MultipartFile file)
     {
-        return ResponseEntity.ok(StudentMapper.toDto(studentService.updateStudent(request,file)));
+        return ResponseEntity.ok(StudentMapper
+                .toDto(studentService.updateStudentPhoto(file)));
+    }
+
+    @PutMapping()
+    public ResponseEntity<StudentResponseDto> updateStudent(
+            @Valid @RequestBody StudentRequestDto request)
+    {
+        return ResponseEntity.ok(StudentMapper.toDto(studentService.updateStudent(request)));
     }
 
 

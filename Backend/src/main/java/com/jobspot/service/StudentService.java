@@ -13,6 +13,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.util.Objects;
+
 @Service
 @RequiredArgsConstructor
 public class StudentService {
@@ -48,8 +51,7 @@ public class StudentService {
 
 
     @Transactional
-    public Student updateStudent(StudentRequestDto request,
-                                MultipartFile file){
+    public Student updateStudent(StudentRequestDto request){
 
         Object principals = SecurityContextHolder
                 .getContext()
@@ -72,15 +74,40 @@ public class StudentService {
         student.setStudentStatus(request.getStudentStatus());
         student.setUniversity(request.getUniversity());
         student.setStudyYear(request.getStudyYear());
+        return studentRepository.save(student);
+    }
+
+    @Transactional
+    public Student updateStudentPhoto(MultipartFile file){
+
+        if(file==null || file.isEmpty()){
+
+            throw new RuntimeException("fisierul e gol");
+        }
+
+        String type = file.getContentType();
+
+        if( type == null || !type.startsWith("image/")){
+            throw new RuntimeException("fisierul incorect");
+        }
+
+
+        Object principals = SecurityContextHolder.getContext()
+                    .getAuthentication()
+                    .getPrincipal();
+
+        assert principals!=null;
+
+        Long userId = Long.parseLong(principals.toString());
+
+        Student student = studentRepository.findByUserId(userId)
+                .orElseThrow(StudentNotFoundException::new);
 
         try{
+            String imgUrl = cloudinaryService.uploadImage(file);
+            student.setStudentPhoto(imgUrl);
 
-            if(file != null && !file.isEmpty()){
-                String imgUrl = cloudinaryService.uploadImage(file);
-                student.setStudentPhoto(imgUrl);
-            }
-
-        }catch (Exception e){
+        }catch (IOException e){
             throw new RuntimeException("Error image upload", e);
         }
 
