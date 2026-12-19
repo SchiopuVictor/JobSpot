@@ -15,7 +15,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/cv")
 public class CvController {
-
     private final CvService cvService;
 
     @GetMapping("/studentcv/{studentId}")
@@ -29,11 +28,6 @@ public class CvController {
         );
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<CvResponseDto> getCv(@PathVariable Long id){
-        return ResponseEntity.ok(CvMapper.toDto(cvService.getCv(id)));
-    }
-
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<CvResponseDto> createCv(@RequestParam("file") MultipartFile file) throws IOException {
         return ResponseEntity.ok(CvMapper.toDto(cvService.createCv(file)));
@@ -44,12 +38,6 @@ public class CvController {
             @RequestPart("file") MultipartFile file,
             @PathVariable Long id) throws IOException {
         return ResponseEntity.status(HttpStatus.OK).body(CvMapper.toDto(cvService.updateCv(file,id)));
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCv(@PathVariable Long id){
-        cvService.deleteCv(id);
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
     @GetMapping("/download/{id}")

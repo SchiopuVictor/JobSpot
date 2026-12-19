@@ -38,11 +38,6 @@ public class CvService
         return cvRepository.findCvByStudentId(student.getId());
     }
 
-    public Cv getCv(Long id){
-        return cvRepository
-                .findById(id).orElseThrow(CvNotFoundException::new);
-    }
-
     @Transactional
     public Cv createCv(MultipartFile file ) throws IOException {
 
@@ -121,14 +116,6 @@ public class CvService
 
         return studentRepository
                 .findByUserId(userId).orElseThrow(StudentNotFoundException::new);
-    }
-
-    @Transactional
-    public void deleteCv(Long id){
-        cvRepository
-                .findById(id).orElseThrow(CvNotFoundException::new);
-        cvRepository.deleteById(id);
-
     }
 
     public byte[] downloadCv(Long id) throws IOException {

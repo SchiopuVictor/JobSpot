@@ -18,7 +18,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -106,45 +105,4 @@ public class InternshipService {
         return internshipRepository.findById(id)
                 .orElseThrow(InternshipNotFoundException::new);
     }
-
-    @Transactional
-    public Internship updateInternship(InternshipRequestDto request,Long id){
-
-        Long userId = (Long) Objects.requireNonNull(SecurityContextHolder
-                        .getContext()
-                        .getAuthentication())
-                .getPrincipal();
-
-        assert userId != null;
-        Company company = companyRepository.findById(userId)
-                .orElseThrow(CompanyNotFoundException::new);
-
-        Internship internship = internshipRepository.findById(id)
-                .orElseThrow(InternshipNotFoundException::new);
-
-        internship.setCompany(company);
-        internship.setDescription(request.getDescription());
-        internship.setDuration(request.getDuration());
-        internship.setImageUrl(request.getImgUrl());
-        internship.setRequirements(request.getRequirements());
-        internship.setResponsibilities(request.getResponsibilities());
-        internship.setSalary(request.getSalary());
-        internship.setStatus(request.getStatus());
-        internship.setType(request.getType());
-        internship.setCreatedAt(LocalDate.now());
-        internship.setTitle(request.getTitle());
-        internship.setLocation(request.getLocation());
-        internship.setApplicationDeadline(request.getApplicationDeadline());
-        internship.setWorkingSchedule(request.getWorking_schedule());
-        return internshipRepository.save(internship);
-    }
-
-    @Transactional
-    public void deleteInternship(Long id){
-        internshipRepository.findById(id)
-                .orElseThrow(InternshipNotFoundException::new);
-
-        internshipRepository.deleteById(id);
-    }
-
 }

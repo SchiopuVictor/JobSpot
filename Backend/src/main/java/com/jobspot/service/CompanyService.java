@@ -1,11 +1,12 @@
 package com.jobspot.service;
 
 import com.jobspot.dto.CompanyRequestDto;
+import com.jobspot.dto.RegisterCompanyDto;
 import com.jobspot.entity.Company;
+import com.jobspot.entity.Role;
 import com.jobspot.entity.User;
 import com.jobspot.exceptions.CompanyNotFoundException;
 import com.jobspot.exceptions.UserNotFoundExceptions;
-import com.jobspot.mapper.CompanyMapper;
 import com.jobspot.repository.CompanyRepository;
 import com.jobspot.repository.UserRepository;
 import jakarta.transaction.Transactional;
@@ -17,10 +18,29 @@ import org.springframework.stereotype.Service;
 public class CompanyService {
     private final CompanyRepository companyRepository;
     private final UserRepository userRepository;
+    private final UserService userService;
 
     public Company getCompany(Long id){
         return companyRepository.findByUserId(id)
                 .orElseThrow(CompanyNotFoundException::new);
+    }
+
+    @Transactional
+    public void registerCompany(RegisterCompanyDto request){
+        User user = userService.createUser(request.getEmail(),
+                request.getPassword(),
+                Role.Company);
+        Company company = new Company();
+
+        company.setUser(user);
+        company.setCompanyName(request.getCompanyName());
+        company.setDescription(request.getDescription());
+        company.setWebsite(request.getWebsite());
+        company.setPhone(request.getPhone());
+        company.setAddress(request.getAddress());
+        company.setCity(request.getCity());
+        company.setIndustry(request.getIndustry());
+        companyRepository.save(company);
     }
 
     @Transactional
@@ -41,13 +61,6 @@ public class CompanyService {
         company.setWebsite(request.getWebsite());
 
         return companyRepository.save(company);
-    }
-
-    @Transactional
-    public void deleteCompany(Long id){
-        companyRepository.findById(id)
-                .orElseThrow(CompanyNotFoundException::new);
-        companyRepository.deleteById(id);
     }
 
 }

@@ -2,7 +2,6 @@ package com.jobspot.service;
 
 import com.jobspot.dto.ApplicationRequestDto;
 import com.jobspot.entity.*;
-import com.jobspot.exceptions.ApplicationNotFoundException;
 import com.jobspot.exceptions.CvNotFoundException;
 import com.jobspot.exceptions.InternshipNotFoundException;
 import com.jobspot.exceptions.StudentNotFoundException;
@@ -77,33 +76,4 @@ public class ApplicationService {
 
         return new Result(cv, internship, student);
     }
-
-    public Application getApplication(Long id){
-        return applicationRepository.findById(id)
-                .orElseThrow(ApplicationNotFoundException::new);
-    }
-
-    @Transactional
-    public Application updateApplication(ApplicationRequestDto request,Long id){
-      Application application = applicationRepository.findById(id)
-              .orElseThrow(ApplicationNotFoundException::new);
-
-      Result result = getApplicationData(request);
-
-      application.setStudent(result.student);
-      application.setInternship(result.internship);
-      application.setCv(result.cv);
-      application.setCoverLetter(request.getCoverLetter());
-      application.setAppliedAt(LocalDate.now());
-
-        return applicationRepository.save(application);
-    }
-
-    @Transactional
-    public void deleteApplication (Long id){
-        applicationRepository.findById(id)
-                .orElseThrow(ApplicationNotFoundException::new);
-        applicationRepository.deleteById(id);
-    }
-
 }

@@ -1,32 +1,49 @@
 package com.jobspot.service;
 
+import com.jobspot.dto.RegisterStudentDto;
 import com.jobspot.dto.StudentRequestDto;
+import com.jobspot.entity.Role;
 import com.jobspot.entity.Student;
 import com.jobspot.entity.User;
 import com.jobspot.exceptions.StudentNotFoundException;
-import com.jobspot.exceptions.UserNotFoundExceptions;
-import com.jobspot.mapper.StudentMapper;
 import com.jobspot.repository.StudentRepository;
-import com.jobspot.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
 public class StudentService {
     private final StudentRepository studentRepository;
     private final CloudinaryService cloudinaryService;
+    private final UserService userService;
 
     public Student getStudent(long userId){
         return studentRepository.findByUserId(userId)
                 .orElseThrow(StudentNotFoundException::new);
+    }
+
+    @Transactional
+    public void registerStudent(RegisterStudentDto request){
+        User user = userService.createUser(request.getEmail(),
+                request.getPassword(),
+                Role.Student);
+
+        Student student = new Student();
+        student.setUser(user);
+
+        student.setFirstName(request.getFirstName());
+        student.setLastName(request.getLastName());
+        student.setPhone(request.getPhone());
+        student.setUniversity(request.getUniversity());
+        student.setFaculty(request.getFaculty());
+        student.setStudyYear(request.getStudyYear());
+        student.setCity(request.getCity());
+        student.setDescription(request.getDescription());
+        student.setStudentStatus(request.getStudentStatus());
+        studentRepository.save(student);
     }
 
 
@@ -70,10 +87,5 @@ public class StudentService {
         return studentRepository.save(student);
     }
 
-    @Transactional
-    public void deleteStudent(Long id){
-        studentRepository.findById(id).orElseThrow(StudentNotFoundException::new);
-        studentRepository.deleteById(id);
-    }
 
 }

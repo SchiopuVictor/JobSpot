@@ -1,14 +1,14 @@
 package com.jobspot.service;
 
-import com.jobspot.dto.UserRequestDto;
+import com.jobspot.entity.Role;
 import com.jobspot.entity.User;
-import com.jobspot.exceptions.UserNotFoundExceptions;
-import com.jobspot.mapper.UserMapper;
 import com.jobspot.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 
@@ -18,35 +18,21 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public User findUserByStudentId(Long studentId){
-        return userRepository.findById(studentId)
-                .orElseThrow(()->new RuntimeException("User not found!!"));
-    }
-
-    public User getUser(Long id){
-        return userRepository.findById(id)
-                .orElseThrow(UserNotFoundExceptions::new);
-    }
-
     @Transactional
-    public User updateUser(UserRequestDto request, Long id){
-        User user = userRepository.findById(id)
-                .orElseThrow(UserNotFoundExceptions::new);
-        user.setEmail(request.getEmail());
-        user.setCreatedAt(LocalDate.now());
+    public User createUser(String email, String password, Role role){
+
+        if(userRepository.existsByEmail(email)){
+            throw new ResponseStatusException(HttpStatus.CONFLICT,"Email exists already!");
+        }
+
+        User user = new User();
         user.setActive(true);
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setRole(role);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setEmail(email);
+        user.setCreatedAt(LocalDate.now());
 
         return userRepository.save(user);
-
-    }
-
-    @Transactional
-    public void deleteUser(Long id){
-       User user =  userRepository.findById(id)
-                .orElseThrow(UserNotFoundExceptions::new);
-        user.setActive(false);
-        userRepository.deleteById(id);
     }
 
 }

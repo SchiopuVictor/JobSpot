@@ -1,5 +1,6 @@
 package com.jobspot.controller;
 
+import com.jobspot.dto.RegisterStudentDto;
 import com.jobspot.dto.StudentRequestDto;
 import com.jobspot.dto.StudentResponseDto;
 import com.jobspot.mapper.StudentMapper;
@@ -23,6 +24,12 @@ public class StudentController {
         return ResponseEntity.ok(StudentMapper.toDto(studentService.getStudent(id)));
     }
 
+    @PostMapping("/student")
+    public ResponseEntity<Void> registerStudent (@RequestBody RegisterStudentDto register){
+        studentService.registerStudent(register);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
     @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<StudentResponseDto> updateStudent(
             @Valid @RequestPart("student") StudentRequestDto request,
@@ -31,11 +38,5 @@ public class StudentController {
         return ResponseEntity.ok(StudentMapper.toDto(studentService.updateStudent(request,file)));
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteStudent(@PathVariable Long id){
-        studentService.deleteStudent(id);
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-    }
 
 }

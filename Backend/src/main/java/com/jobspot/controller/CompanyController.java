@@ -2,6 +2,7 @@ package com.jobspot.controller;
 
 import com.jobspot.dto.CompanyRequestDto;
 import com.jobspot.dto.CompanyResponseDto;
+import com.jobspot.dto.RegisterCompanyDto;
 import com.jobspot.mapper.CompanyMapper;
 import com.jobspot.service.CompanyService;
 import jakarta.validation.Valid;
@@ -29,9 +30,10 @@ public class CompanyController {
         return ResponseEntity.ok(CompanyMapper.toDto(companyService.updateCompany(request,id)));
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<CompanyResponseDto> deleteCompany(@PathVariable Long id){
-        companyService.deleteCompany(id);
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    @PostMapping("/company")
+    public ResponseEntity<Void> registerCompany (@RequestBody RegisterCompanyDto register){
+        companyService.registerCompany(register);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
+
 }
