@@ -67,6 +67,7 @@ function InternshipDetails() {
         const companyResponse = await getCompanyInformation(
           Number(response.data.company_id),
         );
+        console.log(response.data)
         setCopmany(companyResponse.data);
       } catch (err) {
         console.log(
@@ -147,12 +148,20 @@ function InternshipDetails() {
             </div>
           </div>
           <div className="jobs-buttons">
-            <button className="apply-btn" onClick={() => {accessToken ? setShowModal(true) :
+            {
+            decodeToken?.role=="Student"
+            ?
+              <button className="apply-btn" onClick={() => {accessToken ? setShowModal(true) :
                 navigate("/login")
-            }}
-            >
-              Apply for this internship
-            </button>
+              }}
+              >
+                Apply for this internship
+              </button>
+            :
+              <div>
+              
+              </div>
+            }
             {showModal && (
               <div
                 className="apply-overlay"
@@ -292,14 +301,26 @@ function InternshipDetails() {
                 </div>
               </div>
             )}
-            <button
-              className="save-btn"
-              onClick={() => {accessToken? handleSaved(internship.id) : navigate("/login")}}
-            >
-              <Bookmark className={`int-bookmar ${isSaved ? "saved" : ""}`} />
+           
+              {
+                decodeToken?.role=="Student"
+                 
+                ?
+                <button
+                  className="save-btn"
+                  onClick={() => {accessToken? handleSaved(internship.id) : navigate("/login")}}
+                >
+                  <Bookmark className={`int-bookmar ${isSaved ? "saved" : ""}`} />
 
-              {isSaved ? "Saved internship" : "Save internship"}
-            </button>
+                  {isSaved ? "Saved internship" : "Save internship"}
+                </button>
+                :
+                <div>
+                </div>
+              }
+              
+
+             
           </div>
         </div>
       </div>

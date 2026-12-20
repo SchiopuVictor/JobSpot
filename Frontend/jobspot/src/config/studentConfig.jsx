@@ -21,7 +21,7 @@ export function getStudentInfo(id){
 }
 
 export function getUserInfoByStudent(studentId){
-    return (api.get(`users/info/${studentId}`));
+    return (api.get(`student/${studentId}`));
 }
 
 export async function updateStudent(formData){

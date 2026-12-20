@@ -44,9 +44,9 @@ public class ApplicationService {
         User company = result.internship.getCompany().getUser();
 
         notificationService.companyNotification(
-                                        company,
-                                        result.internship.getTitle(),
-                            result.student.getFirstName()+" "+ result.student.getLastName());
+                company,
+                result.internship.getTitle(),
+    result.student.getFirstName()+" "+ result.student.getLastName());
 
         return savedApplication;
     }

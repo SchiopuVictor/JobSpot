@@ -21,7 +21,7 @@ public class CompanyService {
     private final UserService userService;
 
     public Company getCompany(Long id){
-        return companyRepository.findByUserId(id)
+        return companyRepository.findById(id)
                 .orElseThrow(CompanyNotFoundException::new);
     }
 
